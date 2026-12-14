@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonlens"
+
+import {
+  "moonbitstack/moonapi",
+  "moonbitstack/moonegui/surf",
+  "moonbitstack/mooneval",
+  "moonbitstack/moonlens/ingest",
+  "moonbitstack/moonlens/store",
+  "moonbitstack/moonlens/ui",
+  "moonbitstack/moonorm/query",
+}
+
+// Values
+pub fn build_api(&@store.LensStore) -> @moonapi.App
+
+pub fn build_dashboard_app(&@store.LensStore, tab? : @ui.LensTab, trace_id? : String, run_id? : String, metric? : String) -> @surf.EguiApp
+
+pub fn build_waterfall(ArrayView[@store.SpanRecord]) -> (Array[@store.WaterfallRow], Int32)
+
+pub fn ingest_eval_report(&@store.LensStore, String, @mooneval.Report) -> Int32 raise @ingest.Refused
+
+pub fn ingest_otlp_traces(&@store.LensStore, String) -> Int32 raise @ingest.Refused
+
+pub fn ingest_training_jsonl(&@store.LensStore, String) -> Int32 raise @ingest.Refused
+
+pub fn rasterize_dashboard(@surf.EguiApp, width? : Int32, height? : Int32) -> (@moonbitstack/moonsurf/spec.Frame, Array[Byte]) raise
+
+pub fn render_eval_regression_svg(ArrayView[@store.EvalComparisonRow], width? : Double, height? : Double) -> String
+
+pub fn render_loss_curve_svg(&@store.LensStore, ArrayView[String], String, width? : Double, height? : Double) -> String raise @store.Refused
+
+pub fn render_span_waterfall_svg(ArrayView[@store.WaterfallRow], width? : Double, height? : Double) -> String
+
+pub fn schema_ddl(@query.Dialect) -> Array[String]
+
+pub fn summarize_run(String, String, ArrayView[@store.MetricPoint], alpha? : Double) -> @store.RunSummary raise @store.Refused
+
+pub fn to_asgi(&@store.LensStore) -> async (@moonbitstack/moonasgi/spec.Scope, async () -> @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -> Unit) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @store {type DbLensStore}
+
+pub using @store {type EvalComparisonRow}
+
+pub using @store {type ExperimentRun}
+
+pub using @ui {type LensTab}
+
+pub using @store {type MemLensStore}
+
+pub using @store {type MetricPoint}
+
+pub using @store {type RunSummary}
+
+pub using @store {type SpanRecord}
+
+pub using @store {type WaterfallRow}
+
+pub using @store {trait LensStore}
+
+// Traits

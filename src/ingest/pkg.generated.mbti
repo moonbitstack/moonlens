@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonlens/ingest"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonapi",
+  "moonbitstack/moonasgi/spec",
+  "moonbitstack/mooneval",
+  "moonbitstack/moonlens/store",
+}
+
+// Values
+pub fn build_api(&@store.LensStore) -> @moonapi.App
+
+pub fn ingest_eval_report(&@store.LensStore, String, @mooneval.Report) -> Int32 raise Refused
+
+pub fn ingest_otlp_traces(&@store.LensStore, String) -> Int32 raise Refused
+
+pub fn ingest_training_jsonl(&@store.LensStore, String) -> Int32 raise Refused
+
+pub fn to_asgi(&@store.LensStore) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Malformed(String)
+  StoreErr(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+
+// Type aliases
+
+// Traits

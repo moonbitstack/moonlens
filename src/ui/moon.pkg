@@ -1,0 +1,8 @@
+import {
+  "moonbitstack/moonegui/surf" @egui_surf,
+  "moonbitstack/moonegui/widget" @egui_widget,
+  "moonbitstack/moongfx/surf" @gfx_surf,
+  "moonbitstack/moonlens/store",
+  "moonbitstack/moonplot",
+  "moonbitstack/moonsurf/spec" @surf_spec,
+}

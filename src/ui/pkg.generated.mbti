@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonlens/ui"
+
+import {
+  "moonbitstack/moonegui/surf",
+  "moonbitstack/moonlens/store",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn build_dashboard_app(&@store.LensStore, tab? : LensTab, trace_id? : String, run_id? : String, metric? : String) -> @surf.EguiApp
+
+pub fn rasterize_dashboard(@surf.EguiApp, width? : Int32, height? : Int32) -> (@spec.Frame, Array[Byte]) raise
+
+pub fn render_eval_regression_svg(ArrayView[@store.EvalComparisonRow], width? : Double, height? : Double) -> String
+
+pub fn render_loss_curve_svg(&@store.LensStore, ArrayView[String], String, width? : Double, height? : Double) -> String raise @store.Refused
+
+pub fn render_span_waterfall_svg(ArrayView[@store.WaterfallRow], width? : Double, height? : Double) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum LensTab {
+  Traces
+  Evals
+  Experiments
+}
+
+// Type aliases
+
+// Traits

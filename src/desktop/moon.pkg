@@ -1,0 +1,11 @@
+supported_targets = "native"
+
+import {
+  "moonbitstack/moonapp",
+  "moonbitstack/moonapp/surf" @app_surf,
+  "moonbitstack/moonegui/surf" @egui_surf,
+  "moonbitstack/moongfx/surf" @gfx_surf,
+  "moonbitstack/moonlens/store",
+  "moonbitstack/moonlens/ui",
+  "moonbitstack/moonsurf/spec" @surf_spec,
+}

@@ -1,0 +1,9 @@
+supported_targets = "js"
+
+import {
+  "moonbitstack/moonlens/store",
+  "moonbitstack/moonlens/ui",
+  "moonbitstack/moonegui/surf" @egui_surf,
+  "moonbitstack/moonpane/surf" @pane_surf,
+  "moonbitstack/moonsurf/spec" @surf_spec,
+}

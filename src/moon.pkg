@@ -1,0 +1,12 @@
+import {
+  "moonbitstack/moonlens/ingest",
+  "moonbitstack/moonlens/store",
+  "moonbitstack/moonlens/ui",
+}
+
+import {
+  "moonbitstack/mooneval",
+  "moonbitstack/moonorm/query" @orm_query,
+  "moonbitstack/moontel/otlp",
+  "moonbitstack/moontel/trace",
+} for "test"

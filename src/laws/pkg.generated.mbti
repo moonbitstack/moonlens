@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonlens/laws"
+
+// Values
+pub fn law_eval_delta_antisymmetric(Int32, Int32) -> Int32
+
+pub fn law_metric_step_monotonic(Int32, Int32) -> Bool
+
+pub fn law_span_duration_nonneg(Int64, Int64) -> Int64
+
+pub fn law_token_sum_nonneg(Int32, Int32) -> Int32
+
+pub fn law_waterfall_depth_bounded(Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

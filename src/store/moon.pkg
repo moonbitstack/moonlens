@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moondb",
+  "moonbitstack/moonorm/query" @orm_query,
+  "moonbitstack/moonorm/schema" @orm_schema,
+}

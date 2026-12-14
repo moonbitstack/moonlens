@@ -1,0 +1,8 @@
+import {
+  "moonbitstack/mooneval",
+  "moonbitstack/moonlens",
+  "moonbitstack/moontel/otlp",
+  "moonbitstack/moontel/trace",
+}
+
+pkgtype(kind: "executable")
