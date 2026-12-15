@@ -84,8 +84,8 @@ pub fn ingest_otlp_traces(
   store : &@store.LensStore,
   json_str_in : String,
 ) -> Int32 raise Refused {
-  let root = @json.parse(json_str_in) catch {
-    e => raise Refused::Malformed(Show::to_string(e))
+  let root = @moonjson.loads(json_str_in, @moonjson.strict) catch {
+    _ => raise Refused::Malformed("invalid OTLP JSON")
   }
   guard root is Object(rm) else {
     raise Refused::Malformed("expected OTLP JSON object")
@@ -155,8 +155,8 @@ pub fn ingest_training_jsonl(
     if line == "" {
       continue
     }
-    let obj = @json.parse(line) catch {
-      e => raise Refused::Malformed(Show::to_string(e))
+    let obj = @moonjson.loads(line, @moonjson.strict) catch {
+      _ => raise Refused::Malformed("invalid JSONL line")
     }
     guard obj is Object(m) else {
       raise Refused::Malformed("expected JSON object line")
