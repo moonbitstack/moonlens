@@ -133,7 +133,7 @@ pub fn build_dashboard_app(
         }
       }
     },
-    title=Some("MoonLens"),
+    title="MoonLens",
   )
 }
 

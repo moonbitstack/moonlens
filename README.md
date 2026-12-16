@@ -35,6 +35,10 @@ test "readme quick start" {
 | `build_waterfall` depth, offset & share | Python reference waterfall | `< 1e-9` |
 | `summarize_run` EMA / min / max / last | Python reference metric summary | `< 1e-9` |
 
+## Conformance
+
+- HookedTransformer residual/attention cache, activation patching, and sparse autoencoder laws proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_lens_ref.py`.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
