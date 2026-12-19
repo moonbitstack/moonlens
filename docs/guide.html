@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<!-- snippet imports: "moonbitlang/core/json" @json -->
+<html lang="en" data-scheme="phosphor" data-theme-mode="system" data-resolved-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — moonlens</title>
+<meta name="description" content="A progressive guide to moonlens: ingest OTLP traces, mooneval reports and training JSONL, render SVG charts, rasterise the moonegui dashboard, and generate SQL DDL.">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/site.css">
+<script src="./scripts/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to the guide" data-zh="跳至指南">Skip to the guide</a>
+<div class="crt-fx" aria-hidden="true"><div class="crt-band"></div></div>
+
+<div class="desk">
+<div class="term">
+  <div class="term-top">
+    <div class="app-mark">
+      <img src="./assets/logo.svg" alt="">
+      <b>TERMINAL</b>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Primary">
+      <a class="tab" href="./"><span class="dot"></span>lens — telemetry <span class="num">1</span></a>
+      <a class="tab active" href="./guide.html">guide <span class="num">2</span></a>
+      <a class="tab" href="./api.html">api <span class="num">3</span></a>
+      <a class="tab" href="./demo.html">workbench <span class="num">4</span></a>
+      <a class="tab" href="https://github.com/moonbitstack/moonlens">github ↗</a>
+    </nav>
+    <div class="tools">
+      <div class="schemes" role="group" aria-label="Colour scheme">
+        <span class="lbl">SCHEME</span>
+        <button class="scheme" type="button" data-scheme="cmd" aria-pressed="false"><span class="sw"><i style="background:#0a0a0b"></i><i style="background:#d6d4cd"></i></span>cmd</button>
+        <button class="scheme" type="button" data-scheme="powershell" aria-pressed="false"><span class="sw"><i style="background:#012456"></i><i style="background:#ffeeaa"></i></span>powershell</button>
+        <button class="scheme" type="button" data-scheme="phosphor" aria-pressed="true"><span class="sw"><i style="background:#03100a"></i><i style="background:#5cff9d"></i></span>phosphor</button>
+        <button class="scheme" type="button" data-scheme="paper" aria-pressed="false"><span class="sw"><i style="background:#ece6d3"></i><i style="background:#1f5a41"></i></span>paper</button>
+      </div>
+      <div class="mode-wrap">
+        <button class="mode-btn" type="button" id="mode-toggle" aria-haspopup="dialog" aria-expanded="false" aria-label="Theme mode and timezone"><span class="led"></span><span id="mode-label">AUTO</span></button>
+        <div class="theme-pop" id="theme-pop" role="dialog" aria-label="Theme mode and timezone">
+          <div class="pop-label" data-en="Theme mode" data-zh="主题四态">Theme mode</div>
+          <div class="pop-grid">
+            <button class="pop-opt" type="button" data-theme-opt="system" aria-pressed="true" data-en="System" data-zh="跟随系统">System</button>
+            <button class="pop-opt" type="button" data-theme-opt="light" aria-pressed="false" data-en="Light" data-zh="浅色">Light</button>
+            <button class="pop-opt" type="button" data-theme-opt="dark" aria-pressed="false" data-en="Dark" data-zh="深色">Dark</button>
+            <button class="pop-opt" type="button" data-theme-opt="scheduled" aria-pressed="false" data-en="Scheduled" data-zh="定时 07–19">Scheduled</button>
+          </div>
+          <div class="pop-label" data-en="IANA timezone" data-zh="IANA 时区">IANA timezone</div>
+          <select class="tz-picker" id="tz-picker" aria-label="Timezone"></select>
+          <div class="mode-note" id="mode-note"></div>
+        </div>
+      </div>
+      <button class="lang-btn" type="button" id="lang-toggle" aria-label="切换到中文">中文</button>
+      <div class="win-btns" aria-hidden="true">
+        <span><svg viewBox="0 0 11 11"><path d="M1 6h9"/></svg></span>
+        <span><svg viewBox="0 0 11 11"><rect x="1.5" y="1.5" width="8" height="8"/></svg></span>
+        <span class="close"><svg viewBox="0 0 11 11"><path d="M1.5 1.5l8 8M9.5 1.5l-8 8"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="console" id="main">
+    <header class="page-head">
+      <pre class="cmdline" data-nocheck><span class="ps"></span>lens guide <span class="flag">--steps</span> 7 <span class="cursor" aria-hidden="true"></span></pre>
+      <h1 class="page-title" data-en="Operating manual." data-zh="操作指南。">Operating manual.</h1>
+      <p class="lede" data-en="Seven steps from the first ingested training line to SQL DDL. Every MoonBit block on this page compiles against the module source with scripts/check_snippets.py; each output block is the real stdout from running the code beside it." data-zh="七步走完：从写入第一条训练记录到生成 SQL DDL。本页每段 MoonBit 代码都由 scripts/check_snippets.py 对照模块源码编译；每段输出均为旁边代码实际运行的真实结果。">Seven steps from the first ingested training line to SQL DDL. Every MoonBit block on this page compiles against the module source with <code>scripts/check_snippets.py</code>; each output block is the real stdout from running the code beside it.</p>
+      <div class="meta-line">
+        <span>PACKAGES <b>7</b></span>
+        <span>TARGETS <b>wasm · wasm-gc · js · native</b></span>
+        <span>DEPENDS ON <b>moonbitlang/* + moonbitstack/*</b></span>
+      </div>
+    </header>
+
+    <div class="guide-layout">
+      <nav class="toc" aria-label="Guide sections">
+        <div class="toc-h">STEPS / 01–07</div>
+        <a href="#step-1"><b>01</b><span data-en="Install and ingest" data-zh="安装与写入">Install and ingest</span></a>
+        <a href="#step-2"><b>02</b><span data-en="Summarise a run" data-zh="汇总训练曲线">Summarise a run</span></a>
+        <a href="#step-3"><b>03</b><span data-en="Ingest OTLP traces" data-zh="写入 OTLP 调用链">Ingest OTLP traces</span></a>
+        <a href="#step-4"><b>04</b><span data-en="Ingest eval reports" data-zh="写入评测报告">Ingest eval reports</span></a>
+        <a href="#step-5"><b>05</b><span data-en="Render SVG charts" data-zh="渲染 SVG 图表">Render SVG charts</span></a>
+        <a href="#step-6"><b>06</b><span data-en="Dashboard and raster" data-zh="看板与栅格化">Dashboard and raster</span></a>
+        <a href="#step-7"><b>07</b><span data-en="SQL DDL and API" data-zh="SQL DDL 与 HTTP 接口">SQL DDL and API</span></a>
+      </nav>
+
+      <div class="chapters">
+        <section class="chapter" id="step-1">
+          <div class="pane-head"><span class="no">01</span><span class="ttl">Install and ingest</span><span class="meta">ingest_training_jsonl</span></div>
+          <div class="pane chapter-body">
+            <p data-en="Add the module to moon.mod and import the root package. The root package re-exports the store, ingest and UI entry points, so one alias reaches everything used below." data-zh="在 moon.mod 中加入本模块并导入根包。根包重导出了存储、接入与 UI 入口，一个别名即可使用下文全部接口。">Add the module to <code>moon.mod</code> and import the root package. The root package re-exports the store, ingest and UI entry points, so one alias reaches everything used below.</p>
+            <!-- nocheck -->
+            <pre data-nocheck class="code">moon add moonbitstack/moonlens</pre>
+            <p data-en="A MemLensStore is the zero-configuration store used for tests and embedded runs. ingest_training_jsonl reads one JSON object per line and records every loss, grad_norm, lr and throughput field it finds, sorted by step on read." data-zh="MemLensStore 是免配置的内存存储，适合测试与内嵌运行。ingest_training_jsonl 逐行读取 JSON 对象，写入其中出现的 loss、grad_norm、lr、throughput 字段，读取时按 step 排序。">A <code>MemLensStore</code> is the zero-configuration store used for tests and embedded runs. <code>ingest_training_jsonl</code> reads one JSON object per line and records every <code>loss</code>, <code>grad_norm</code>, <code>lr</code> and <code>throughput</code> field it finds, sorted by step on read.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>five points ingested</span></div>
+              <pre data-lang="mbt">let store = @moonlens.MemLensStore::new()
+let n = @moonlens.ingest_training_jsonl(
+  store,
+  "{\"run_id\":\"r1\",\"step\":0,\"loss\":2.0,\"grad_norm\":1.84}\n" +
+  "{\"run_id\":\"r1\",\"step\":1,\"loss\":1.2,\"grad_norm\":1.31}\n" +
+  "{\"run_id\":\"r1\",\"step\":2,\"loss\":0.8}\n",
+)
+println(n)</pre>
+              <pre class="out" data-nocheck>5</pre>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="step-2">
+          <div class="pane-head"><span class="no">02</span><span class="ttl">Summarise a run</span><span class="meta">summarize_run</span></div>
+          <div class="pane chapter-body">
+            <p data-en="summarize_run sorts points by step, then reports count, min, max, last and an exponential moving average. The default alpha is 0.5; pass alpha= explicitly when comparing curves with a different smoothing horizon. An empty series raises Refused::NotFound." data-zh="summarize_run 先按 step 排序，再给出 count、min、max、last 与指数移动平均。alpha 默认为 0.5；需要不同平滑窗口时显式传 alpha=。空序列会抛出 Refused::NotFound。">summarize_run sorts points by step, then reports count, min, max, last and an exponential moving average. The default alpha is 0.5; pass <code>alpha=</code> explicitly when comparing curves with a different smoothing horizon. An empty series raises <code>Refused::NotFound</code>.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>continues from step 01</span></div>
+              <pre data-lang="mbt">let summary = @moonlens.summarize_run(
+  "r1",
+  "loss",
+  store.get_run_metrics("r1", "loss")[:],
+  alpha=0.5,
+)
+println(summary.count)
+println(summary.min_val)
+println(summary.last_val)
+println(summary.ema)</pre>
+              <pre class="out" data-nocheck>3
+0.8
+0.8
+1.2000000000000002</pre>
+            </figure>
+            <div class="callout"><b>Reading the numbers.</b> The EMA starts at the first value, so with loss 2.0, 1.2, 0.8 and alpha 0.5 it ends at 0.5 × 0.8 + 0.5 × 1.6 = 1.2; binary floating point prints 1.2000000000000002, as above. Compare with a tolerance instead of string equality.</div>
+          </div>
+        </section>
+
+        <section class="chapter" id="step-3">
+          <div class="pane-head"><span class="no">03</span><span class="ttl">Ingest OTLP traces</span><span class="meta">ingest_otlp_traces · build_waterfall</span></div>
+          <div class="pane chapter-body">
+            <p data-en="moontel/otlp encodes trace spans as protobuf-JSON. Pass that document straight to ingest_otlp_traces; it reads traceId, spanId, parentSpanId, start and end times, status, attributes and the gen_ai.usage.total_tokens attribute. build_waterfall then computes each span's depth, offset, duration and share of the trace window." data-zh="moontel/otlp 以 protobuf-JSON 编码调用链。把该文档直接交给 ingest_otlp_traces，它会读取 traceId、spanId、parentSpanId、起止时间、status、属性以及 gen_ai.usage.total_tokens 属性。build_waterfall 随后计算每个 Span 的深度、偏移、时长与占整条调用链的比例。">moontel/otlp encodes trace spans as protobuf-JSON. Pass that document straight to <code>ingest_otlp_traces</code>; it reads traceId, spanId, parentSpanId, start and end times, status, attributes and the <code>gen_ai.usage.total_tokens</code> attribute. <code>build_waterfall</code> then computes each span's depth, offset, duration and share of the trace window.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>two spans, one nested</span></div>
+              <pre data-lang="mbt">let trace_id = b"\xaa\xbb\xcc\xdd\xee\xff\x00\x11\x22\x33\x44\x55\x66\x77\x88\x99"
+let root_id = b"\x01\x02\x03\x04\x05\x06\x07\x08"
+let child_id = b"\x11\x12\x13\x14\x15\x16\x17\x18"
+let root : @trace.SpanData = {
+  context: {
+    trace_id,
+    span_id: root_id,
+    flags: b'\x01',
+    state: @trace.empty_trace_state,
+    remote: false,
+  },
+  parent: None,
+  name: "agent.run",
+  kind: @trace.SpanKind::Internal,
+  start: 1_000_000_000L,
+  end: 1_250_000_000L,
+  attributes: [("gen_ai.usage.total_tokens", @trace.Value::Int(120L))],
+  events: [],
+  links: [],
+  status: @trace.Status::Ok,
+  dropped: @trace.dropped_nothing,
+}
+let child : @trace.SpanData = {
+  context: {
+    trace_id,
+    span_id: child_id,
+    flags: b'\x01',
+    state: @trace.empty_trace_state,
+    remote: false,
+  },
+  parent: Some(root_id),
+  name: "llm.chat",
+  kind: @trace.SpanKind::Internal,
+  start: 1_020_000_000L,
+  end: 1_170_000_000L,
+  attributes: [("gen_ai.usage.total_tokens", @trace.Value::Int(90L))],
+  events: [],
+  links: [],
+  status: @trace.Status::Ok,
+  dropped: @trace.dropped_nothing,
+}
+let otlp_json = @otlp.encode_traces([root, child])
+let ingested = @moonlens.ingest_otlp_traces(store, otlp_json)
+let (wf_rows, total_tokens) = @moonlens.build_waterfall(
+  store.get_trace_spans("aabbccddeeff00112233445566778899")[:],
+)
+println(ingested)
+println(wf_rows[0].duration_ms)
+println(wf_rows[1].depth)
+println(wf_rows[1].offset_ms)
+println(wf_rows[1].share)
+println(total_tokens)</pre>
+              <pre class="out" data-nocheck>2
+250
+1
+20
+0.6
+210</pre>
+            </figure>
+            <p data-en="A span whose end_ns precedes its start_ns is rejected with Refused::InvalidSpan, and the ingest wrapper turns that into its own Refused::StoreErr. Malformed JSON or a missing resourceSpans array raises Refused::Malformed before anything is stored." data-zh="end_ns 早于 start_ns 的 Span 会被拒绝为 Refused::InvalidSpan，接入层将其包装为 Refused::StoreErr。非法 JSON 或缺少 resourceSpans 数组会在写入前抛出 Refused::Malformed。">A span whose <code>end_ns</code> precedes its <code>start_ns</code> is rejected with <code>Refused::InvalidSpan</code>, and the ingest wrapper turns that into its own <code>Refused::StoreErr</code>. Malformed JSON or a missing <code>resourceSpans</code> array raises <code>Refused::Malformed</code> before anything is stored.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="step-4">
+          <div class="pane-head"><span class="no c2">04</span><span class="ttl">Ingest eval reports</span><span class="meta">ingest_eval_report</span></div>
+          <div class="pane chapter-body">
+            <p data-en="Run mooneval/evaluate_sync over your cases and scorers, then hand the resulting Report to ingest_eval_report with a run identifier. Every metric summary becomes one EvalComparisonRow carrying mean, pass_rate and count; list_eval_rows returns them for regression comparison." data-zh="用 mooneval/evaluate_sync 对用例与评分器求值，再把得到的 Report 连同 run 标识交给 ingest_eval_report。每个指标摘要生成一行 EvalComparisonRow，包含 mean、pass_rate 与 count；list_eval_rows 返回这些行用于回归对比。">Run mooneval/evaluate_sync over your cases and scorers, then hand the resulting <code>Report</code> to <code>ingest_eval_report</code> with a run identifier. Every metric summary becomes one <code>EvalComparisonRow</code> carrying <code>mean</code>, <code>pass_rate</code> and <code>count</code>; <code>list_eval_rows</code> returns them for regression comparison.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>one exact-match case</span></div>
+              <pre data-lang="mbt">let ev = @mooneval.Case::new(
+  "q1",
+  @json.Json::string("a"),
+  expected=@json.Json::string("a"),
+)
+let report = @mooneval.evaluate_sync(
+  fn(_) { @mooneval.EvalOutput::new(@json.Json::string("a")) },
+  [ev],
+  [@mooneval.exact_scorer()],
+  dataset_name="demo",
+)
+let eval_ingested = @moonlens.ingest_eval_report(store, "run-a", report)
+let eval_rows = @moonlens.LensStore::list_eval_rows(store)
+println(eval_ingested)
+println(eval_rows[0].metric)
+println(eval_rows[0].mean)
+println(eval_rows[0].pass_rate)
+println(eval_rows[0].count)</pre>
+              <pre class="out" data-nocheck>1
+exact
+1
+1
+1</pre>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="step-5">
+          <div class="pane-head"><span class="no c3">05</span><span class="ttl">Render SVG charts</span><span class="meta">render_*_svg</span></div>
+          <div class="pane chapter-body">
+            <p data-en="Each chart is a self-contained SVG string ready for a web page, a report, or an email. Width and height are optional named arguments; the default is 720 by 360. render_loss_curve_svg reads metrics from the store, while the waterfall and eval functions take the row arrays directly." data-zh="每张图都是自包含的 SVG 字符串，可直接嵌入网页、报告或邮件。width、height 为可选具名参数，默认 720×360。render_loss_curve_svg 从存储读取指标，瀑布图与评测回归函数则直接接收行数组。">Each chart is a self-contained SVG string ready for a web page, a report, or an email. Width and height are optional named arguments; the default is 720 by 360. <code>render_loss_curve_svg</code> reads metrics from the store, while the waterfall and eval functions take the row arrays directly.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>three chart strings</span></div>
+              <pre data-lang="mbt">let loss_svg = @moonlens.render_loss_curve_svg(store, ["r1"], "loss")
+let wf_svg = @moonlens.render_span_waterfall_svg(wf_rows[:])
+let eval_svg = @moonlens.render_eval_regression_svg(eval_rows[:])
+println(loss_svg.length())
+println(wf_svg.length())
+println(eval_svg.length())</pre>
+              <pre class="out" data-nocheck>4049
+2814
+2582</pre>
+            </figure>
+            <p data-en="See the same three renderers wired to editable inputs on the workbench page, where the browser runs this library compiled to JavaScript." data-zh="在工作台页面可以看到同样三个渲染器接入可编辑输入，由编译为 JavaScript 的本库在浏览器里实时运行。">See the same three renderers wired to editable inputs on the <a class="inline" href="./demo.html">workbench page</a>, where the browser runs this library compiled to JavaScript.</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="step-6">
+          <div class="pane-head"><span class="no">06</span><span class="ttl">Dashboard and raster</span><span class="meta">build_dashboard_app · rasterize_dashboard</span></div>
+          <div class="pane chapter-body">
+            <p data-en="build_dashboard_app returns a moonegui EguiApp with three tabs: Traces (with an optional trace_id), Evals, and Experiments (with run_id and metric). rasterize_dashboard lays the app out through moonsurf and paints RGBA pixels with moongfx, which is what native windows and headless checks consume." data-zh="build_dashboard_app 返回含三个页签的 moonegui EguiApp：Traces（可带 trace_id）、Evals、Experiments（带 run_id 与 metric）。rasterize_dashboard 经 moonsurf 布局并用 moongfx 绘制 RGBA 像素，供原生窗口与无头检查消费。">build_dashboard_app returns a moonegui <code>EguiApp</code> with three tabs: Traces (with an optional trace_id), Evals, and Experiments (with run_id and metric). rasterize_dashboard lays the app out through moonsurf and paints RGBA pixels with moongfx, which is what native windows and headless checks consume.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>160 × 120 frame</span></div>
+              <pre data-lang="mbt">let app = @moonlens.build_dashboard_app(store, tab=Evals)
+let (frame, pixels) = @moonlens.rasterize_dashboard(app, width=160, height=120)
+println(frame.draw.length())
+println(pixels.length())</pre>
+              <pre class="out" data-nocheck>4
+76800</pre>
+            </figure>
+            <p data-en="The web package exposes mount_web_dashboard on the JS target (moonpane HTML markup plus canvas operations); the desktop package exposes step_native_frame on the native target (moonapp window frame)." data-zh="web 包在 JS 目标上提供 mount_web_dashboard（moonpane HTML 标记与画布操作）；desktop 包在 native 目标上提供 step_native_frame（moonapp 窗口帧）。">The <code>web</code> package exposes <code>mount_web_dashboard</code> on the JS target (moonpane HTML markup plus canvas operations); the <code>desktop</code> package exposes <code>step_native_frame</code> on the native target (moonapp window frame).</p>
+          </div>
+        </section>
+
+        <section class="chapter" id="step-7">
+          <div class="pane-head"><span class="no">07</span><span class="ttl">SQL DDL and HTTP API</span><span class="meta">schema_ddl · build_api · to_asgi</span></div>
+          <div class="pane chapter-body">
+            <h3>Schema DDL</h3>
+            <p data-en="schema_ddl emits CREATE TABLE statements for the four tables (lens_spans, lens_runs, lens_metrics, lens_evals) through moonorm/schema. Pass the dialect of the moondb driver you target; DbLensStore::init_schema executes the statements through that driver." data-zh="schema_ddl 通过 moonorm/schema 为四张表（lens_spans、lens_runs、lens_metrics、lens_evals）生成 CREATE TABLE 语句。传入目标 moondb 驱动的方言；DbLensStore::init_schema 会经该驱动执行语句。">schema_ddl emits <code>CREATE TABLE</code> statements for the four tables (<code>lens_spans</code>, <code>lens_runs</code>, <code>lens_metrics</code>, <code>lens_evals</code>) through moonorm/schema. Pass the dialect of the moondb driver you target; <code>DbLensStore::init_schema</code> executes the statements through that driver.</p>
+            <figure class="snippet">
+              <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>SQLite dialect</span></div>
+              <pre data-lang="mbt">let ddls = @moonlens.schema_ddl(@query.Dialect::Sqlite)
+println(ddls.length())
+for stmt in ddls {
+  println(stmt)
+}</pre>
+              <pre class="out" data-nocheck>4
+CREATE TABLE IF NOT EXISTS lens_spans (span_id TEXT PRIMARY KEY, trace_id TEXT, parent_span_id TEXT, name TEXT, start_ns INTEGER, end_ns INTEGER, tokens INTEGER, status TEXT)
+CREATE TABLE IF NOT EXISTS lens_runs (run_id TEXT PRIMARY KEY, kind TEXT, model_name TEXT, params_json TEXT)
+CREATE TABLE IF NOT EXISTS lens_metrics (run_id TEXT, metric TEXT, step INTEGER, value REAL)
+CREATE TABLE IF NOT EXISTS lens_evals (run_id TEXT, dataset_name TEXT, metric TEXT, mean REAL, pass_rate REAL, count INTEGER)</pre>
+            </figure>
+            <h3 id="api">HTTP endpoints</h3>
+            <p data-en="build_api mounts the ingestion and query routes on a moonapi App; to_asgi adapts the same routes to moonasgi for any ASGI server. Request and response bodies are JSON." data-zh="build_api 将接入与查询路由挂载到 moonapi App；to_asgi 把同一组路由适配为 moonasgi，供任意 ASGI 服务器使用。请求与响应体均为 JSON。">build_api mounts the ingestion and query routes on a moonapi <code>App</code>; to_asgi adapts the same routes to moonasgi for any ASGI server. Request and response bodies are JSON.</p>
+            <!-- nocheck -->
+            <pre data-nocheck class="code">curl -X POST localhost:12000/v1/traces -H 'content-type: application/json' --data @trace.json
+# {"ingested_spans":3}
+
+curl -X POST localhost:12000/v1/experiments/jsonl -H 'content-type: application/json' --data @training.jsonl
+# {"ingested_points":40}
+
+curl localhost:12000/api/traces/aabbccddeeff00112233445566778899/waterfall
+# {"trace_id":"aabbccddeeff00112233445566778899","total_tokens":240,"waterfall":[...]}
+
+curl localhost:12000/api/compare
+# [{"run_id":"run-a","dataset_name":"mmlu-demo","metric":"exact","mean":0.75,"pass_rate":0.75,"count":20}, ...]</pre>
+            <div class="callout"><b>Error contract.</b> POST handlers answer 400 with the Refused rendering when the body is malformed; query handlers answer 500 when the store refuses the read. Deploy with <code>to_asgi(store)</code> and an ASGI server of your choice, or call <code>mount_web_dashboard</code> from a JS host to embed the dashboard.</div>
+          </div>
+        </section>
+
+        <div class="pane">
+          <div class="foot-links" style="padding:18px 20px 20px">
+            <span>MOONLENS · APACHE-2.0 · SELF-HOSTED · MOONBITSTACK</span>
+            <span><a href="https://github.com/moonbitstack/moonlens">github.com/moonbitstack/moonlens ↗</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="statusbar">
+    <span class="alt keep"><b>[lens]</b> 0:guide</span>
+    <span class="keep">● SYNCED</span>
+    <span class="keep">steps <b>7</b></span>
+    <span class="keep">blocks checked <b>yes</b></span>
+    <span class="grow" aria-hidden="true"></span>
+    <span class="alt keep">ver <b id="m-ver">v0.1.1</b></span>
+    <span><a href="./">home</a></span>
+    <span><a href="./api.html">api</a></span>
+    <span><a href="./demo.html">workbench</a></span>
+    <span><a href="https://github.com/moonbitstack/moonlens">github ↗</a></span>
+    <span>UTF-8 · LF</span>
+  </div>
+</div>
+</div>
+</body>
+</html>

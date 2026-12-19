@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="phosphor" data-theme-mode="system" data-resolved-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — moonlens</title>
+<meta name="description" content="A live workbench running moonlens compiled to JavaScript: edit OTLP traces and training JSONL, replay them through the real library and inspect the SVG charts and moonegui dashboard it produces.">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/site.css">
+<script src="./scripts/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to the workbench" data-zh="跳至工作台">Skip to the workbench</a>
+<div class="crt-fx" aria-hidden="true"><div class="crt-band"></div></div>
+
+<div class="desk">
+<div class="term">
+  <div class="term-top">
+    <div class="app-mark">
+      <img src="./assets/logo.svg" alt="">
+      <b>TERMINAL</b>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Primary">
+      <a class="tab" href="./"><span class="dot"></span>lens — telemetry <span class="num">1</span></a>
+      <a class="tab" href="./guide.html">guide <span class="num">2</span></a>
+      <a class="tab" href="./api.html">api <span class="num">3</span></a>
+      <a class="tab active" href="./demo.html">workbench <span class="num">4</span></a>
+      <a class="tab" href="https://github.com/moonbitstack/moonlens">github ↗</a>
+    </nav>
+    <div class="tools">
+      <div class="schemes" role="group" aria-label="Colour scheme">
+        <span class="lbl">SCHEME</span>
+        <button class="scheme" type="button" data-scheme="cmd" aria-pressed="false"><span class="sw"><i style="background:#0a0a0b"></i><i style="background:#d6d4cd"></i></span>cmd</button>
+        <button class="scheme" type="button" data-scheme="powershell" aria-pressed="false"><span class="sw"><i style="background:#012456"></i><i style="background:#ffeeaa"></i></span>powershell</button>
+        <button class="scheme" type="button" data-scheme="phosphor" aria-pressed="true"><span class="sw"><i style="background:#03100a"></i><i style="background:#5cff9d"></i></span>phosphor</button>
+        <button class="scheme" type="button" data-scheme="paper" aria-pressed="false"><span class="sw"><i style="background:#ece6d3"></i><i style="background:#1f5a41"></i></span>paper</button>
+      </div>
+      <div class="mode-wrap">
+        <button class="mode-btn" type="button" id="mode-toggle" aria-haspopup="dialog" aria-expanded="false" aria-label="Theme mode and timezone"><span class="led"></span><span id="mode-label">AUTO</span></button>
+        <div class="theme-pop" id="theme-pop" role="dialog" aria-label="Theme mode and timezone">
+          <div class="pop-label" data-en="Theme mode" data-zh="主题四态">Theme mode</div>
+          <div class="pop-grid">
+            <button class="pop-opt" type="button" data-theme-opt="system" aria-pressed="true" data-en="System" data-zh="跟随系统">System</button>
+            <button class="pop-opt" type="button" data-theme-opt="light" aria-pressed="false" data-en="Light" data-zh="浅色">Light</button>
+            <button class="pop-opt" type="button" data-theme-opt="dark" aria-pressed="false" data-en="Dark" data-zh="深色">Dark</button>
+            <button class="pop-opt" type="button" data-theme-opt="scheduled" aria-pressed="false" data-en="Scheduled" data-zh="定时 07–19">Scheduled</button>
+          </div>
+          <div class="pop-label" data-en="IANA timezone" data-zh="IANA 时区">IANA timezone</div>
+          <select class="tz-picker" id="tz-picker" aria-label="Timezone"></select>
+          <div class="mode-note" id="mode-note"></div>
+        </div>
+      </div>
+      <button class="lang-btn" type="button" id="lang-toggle" aria-label="切换到中文">中文</button>
+      <div class="win-btns" aria-hidden="true">
+        <span><svg viewBox="0 0 11 11"><path d="M1 6h9"/></svg></span>
+        <span><svg viewBox="0 0 11 11"><rect x="1.5" y="1.5" width="8" height="8"/></svg></span>
+        <span class="close"><svg viewBox="0 0 11 11"><path d="M1.5 1.5l8 8M9.5 1.5l-8 8"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="console" id="main">
+    <header class="page-head">
+      <pre class="cmdline" data-nocheck><span class="ps"></span>lens workbench <span class="flag">--engine</span> <span class="path">./engine/moonlens.js</span> <span class="cursor" aria-hidden="true"></span></pre>
+      <h1 class="page-title" data-en="Live replay workbench." data-zh="实时回放工作台。">Live replay workbench.</h1>
+      <p class="lede" data-en="This page imports moonlens compiled to JavaScript from src/examples/browser. Edit the OTLP trace document, the training JSONL, or the evaluation controls, press replay, and the library itself ingests the signals, builds the waterfall, renders the three SVG charts and lowers the moonegui dashboard to canvas operations." data-zh="本页加载由 src/examples/browser 编译为 JavaScript 的 moonlens。修改 OTLP 调用链文档、训练 JSONL 或评测控件后点击回放，库本身会写入信号、计算瀑布图、渲染三张 SVG 图表，并把 moonegui 看板降为画布操作。">This page imports moonlens compiled to JavaScript from <code>src/examples/browser</code>. Edit the OTLP trace document, the training JSONL, or the evaluation controls, press replay, and the library itself ingests the signals, builds the waterfall, renders the three SVG charts and lowers the moonegui dashboard to canvas operations.</p>
+      <div class="meta-line">
+        <span>ENGINE <b id="engine-state">loading…</b></span>
+        <span>SOURCE <b>src/examples/browser</b></span>
+        <span>BUILD <b>scripts/build_engine.py</b></span>
+      </div>
+    </header>
+
+    <div class="demo-layout">
+      <section class="section" style="margin-top:8px">
+        <div class="pane-head">
+          <span class="no">IN</span>
+          <span class="ttl" data-en="Input matrix" data-zh="输入矩阵">Input matrix</span>
+          <span class="meta">MEMLENSTORE · INGEST · BUILD_WATERFALL · SUMMARIZE_RUN</span>
+        </div>
+        <div class="pane">
+          <div class="workbench">
+            <div class="wb-col">
+              <div class="field">
+                <label for="in-otlp">OTLP TRACE JSON <span data-en="moontel/otlp encode_traces output" data-zh="moontel/otlp encode_traces 输出">moontel/otlp encode_traces output</span></label>
+                <textarea id="in-otlp" spellcheck="false" autocomplete="off" aria-label="OTLP trace JSON"></textarea>
+              </div>
+              <div class="field">
+                <label for="in-jsonl">TRAINING JSONL <span data-en="loss · grad_norm · lr · throughput per line" data-zh="每行含 loss · grad_norm · lr · throughput">loss · grad_norm · lr · throughput per line</span></label>
+                <textarea id="in-jsonl" spellcheck="false" autocomplete="off" aria-label="Training JSONL"></textarea>
+              </div>
+            </div>
+            <div class="wb-col">
+              <div class="field-row">
+                <div class="field">
+                  <label for="in-trace-id">TRACE ID <span>hex</span></label>
+                  <input type="text" id="in-trace-id" spellcheck="false" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="in-run-id">RUN ID <span>lens_metrics.run_id</span></label>
+                  <input type="text" id="in-run-id" spellcheck="false" autocomplete="off">
+                </div>
+              </div>
+              <div class="field-row three">
+                <div class="field">
+                  <label for="in-metric">METRIC</label>
+                  <select id="in-metric">
+                    <option value="loss">loss</option>
+                    <option value="grad_norm">grad_norm</option>
+                    <option value="lr">lr</option>
+                    <option value="throughput">throughput</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="in-alpha">EMA ALPHA <span id="alpha-val">0.50</span></label>
+                  <input type="range" id="in-alpha" min="0.1" max="0.9" step="0.05" value="0.5">
+                </div>
+                <div class="field">
+                  <label for="in-eval-total">EVAL CASES <span>exact scorer</span></label>
+                  <input type="number" id="in-eval-total" min="1" max="200" step="1" value="20">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="in-eval-candidate">CANDIDATE PASSED <span id="cand-val">18 / 20</span></label>
+                  <input type="range" id="in-eval-candidate" min="0" max="20" step="1" value="18">
+                </div>
+                <div class="field">
+                  <span class="flabel" style="visibility:hidden">spacer</span>
+                  <div class="wb-actions" style="margin-top:0;justify-content:flex-end">
+                    <button class="tkey-ghost" type="button" id="reset-btn" data-en="reset sample" data-zh="重置样例">reset sample</button>
+                  </div>
+                </div>
+              </div>
+              <div class="wb-actions">
+                <button class="tkey" type="button" id="run-btn" data-en="lens replay --all" data-zh="执行统一回放">lens replay --all</button>
+                <span class="wb-status" id="wb-status" role="status" aria-live="polite">awaiting engine…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section result-pane" id="demo-trace">
+        <div class="pane-head">
+          <span class="no">01</span>
+          <span class="ttl" data-en="Trace waterfall" data-zh="调用链瀑布图">Trace waterfall</span>
+          <span class="meta">render_span_waterfall_svg · build_waterfall</span>
+        </div>
+        <div class="pane">
+          <div class="result-stats"><span>SPANS <b class="k1" id="wf-spans">—</b></span><span>TOKENS <b class="k1" id="wf-tokens">—</b></span><span>TRACE <b id="wf-trace">—</b></span></div>
+          <div class="pane-body">
+            <div class="svg-slot" id="wf-svg"><div class="demo-empty" data-en="Press replay to run the compiled library." data-zh="点击回放以运行编译后的库。">Press replay to run the compiled library.</div></div>
+            <div id="wf-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section result-pane" id="demo-eval">
+        <div class="pane-head">
+          <span class="no c2">02</span>
+          <span class="ttl" data-en="Eval regression" data-zh="评测回归对比">Eval regression</span>
+          <span class="meta">mooneval.evaluate_sync → ingest_eval_report → render_eval_regression_svg</span>
+        </div>
+        <div class="pane">
+          <div class="result-stats"><span>BASELINE <b class="k2" id="ev-base">—</b></span><span>CANDIDATE <b class="k2" id="ev-cand">—</b></span><span>DELTA <b class="k1" id="ev-delta">—</b></span><span>CASES <b id="ev-total">—</b></span></div>
+          <div class="pane-body">
+            <div class="svg-slot" id="ev-svg"></div>
+            <div id="ev-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section result-pane" id="demo-train">
+        <div class="pane-head">
+          <span class="no c3">03</span>
+          <span class="ttl" data-en="Training curve" data-zh="训练曲线">Training curve</span>
+          <span class="meta">ingest_training_jsonl → summarize_run → render_loss_curve_svg</span>
+        </div>
+        <div class="pane">
+          <div class="result-stats"><span>METRIC <b class="k3" id="tr-metric">—</b></span><span>POINTS <b id="tr-count">—</b></span><span>LAST <b class="k3" id="tr-last">—</b></span><span>EMA <b class="k2" id="tr-ema">—</b></span><span>MIN / MAX <b id="tr-minmax">—</b></span></div>
+          <div class="pane-body">
+            <div class="svg-slot" id="tr-svg"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section result-pane" id="demo-dashboard">
+        <div class="pane-head">
+          <span class="no">04</span>
+          <span class="ttl" data-en="moonegui dashboard" data-zh="moonegui 看板">moonegui dashboard</span>
+          <span class="meta">build_dashboard_app → moonsurf Frame → moonpane CanvasOps</span>
+        </div>
+        <div class="pane">
+          <div class="dash-tabs" role="tablist" aria-label="Dashboard tab">
+            <button class="dash-tab active" type="button" role="tab" aria-selected="true" data-dash="traces">Traces</button>
+            <button class="dash-tab" type="button" role="tab" aria-selected="false" data-dash="evals">Evals</button>
+            <button class="dash-tab" type="button" role="tab" aria-selected="false" data-dash="experiments">Experiments</button>
+          </div>
+          <div class="dash-screen"><canvas id="egui-canvas" width="720" height="360" aria-label="moonegui dashboard canvas"></canvas></div>
+          <p class="dash-note" data-en="Each tab is drawn from the CanvasOp list produced by moonlens build_dashboard_app through egui and moonpane's canvas backend; the live numbers, labels and bars come from the same store that produced the SVG charts above." data-zh="每个页签都由 moonlens 的 build_dashboard_app 经 egui 与 moonpane 画布后端产出的 CanvasOp 列表绘制；其中的实时数字、标签与色条与上方 SVG 图表来自同一存储。">Each tab is drawn from the CanvasOp list produced by moonlens <code>build_dashboard_app</code> through egui and moonpane's canvas backend; the live numbers, labels and bars come from the same store that produced the SVG charts above.</p>
+        </div>
+      </section>
+
+      <div class="pane">
+        <div class="foot-links" style="padding:18px 20px 20px">
+          <span>MOONLENS · APACHE-2.0 · SELF-HOSTED · MOONBITSTACK</span>
+          <span><a href="https://github.com/moonbitstack/moonlens">github.com/moonbitstack/moonlens ↗</a></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="statusbar">
+    <span class="alt keep"><b>[lens]</b> 0:workbench</span>
+    <span class="keep">● <b id="sb-engine">BOOT</b></span>
+    <span class="keep">engine <b>docs/engine/moonlens.js</b></span>
+    <span class="grow" aria-hidden="true"></span>
+    <span class="alt keep">ver <b id="m-ver">v0.1.1</b></span>
+    <span><a href="./">home</a></span>
+    <span><a href="./guide.html">guide</a></span>
+    <span><a href="./api.html">api</a></span>
+    <span><a href="https://github.com/moonbitstack/moonlens">github ↗</a></span>
+    <span>UTF-8 · LF</span>
+  </div>
+</div>
+</div>
+<script type="module" src="./scripts/demo.js"></script>
+</body>
+</html>

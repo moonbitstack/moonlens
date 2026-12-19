@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="phosphor" data-theme-mode="system" data-resolved-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonlens — self-hosted OTLP observability and experiment comparison</title>
+<meta name="description" content="moonlens is a self-hosted terminal for OTLP agent traces, mooneval regressions and moondl training curves: one store, SVG charts and a live moonegui dashboard.">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/site.css">
+<script src="./scripts/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to the console" data-zh="跳至终端">Skip to the console</a>
+<div class="crt-fx" aria-hidden="true"><div class="crt-band"></div></div>
+
+<div class="desk">
+<div class="term">
+  <div class="term-top">
+    <div class="app-mark">
+      <img src="./assets/logo.svg" alt="">
+      <b>TERMINAL</b>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Primary">
+      <a class="tab active" href="./"><span class="dot"></span>lens — telemetry <span class="num">1</span></a>
+      <a class="tab" href="./guide.html">guide <span class="num">2</span></a>
+      <a class="tab" href="./api.html">api <span class="num">3</span></a>
+      <a class="tab" href="./demo.html">workbench <span class="num">4</span></a>
+      <a class="tab" href="https://github.com/moonbitstack/moonlens">github ↗</a>
+    </nav>
+    <div class="tools">
+      <div class="schemes" role="group" aria-label="Colour scheme">
+        <span class="lbl">SCHEME</span>
+        <button class="scheme" type="button" data-scheme="cmd" aria-pressed="false"><span class="sw"><i style="background:#0a0a0b"></i><i style="background:#d6d4cd"></i></span>cmd</button>
+        <button class="scheme" type="button" data-scheme="powershell" aria-pressed="false"><span class="sw"><i style="background:#012456"></i><i style="background:#ffeeaa"></i></span>powershell</button>
+        <button class="scheme" type="button" data-scheme="phosphor" aria-pressed="true"><span class="sw"><i style="background:#03100a"></i><i style="background:#5cff9d"></i></span>phosphor</button>
+        <button class="scheme" type="button" data-scheme="paper" aria-pressed="false"><span class="sw"><i style="background:#ece6d3"></i><i style="background:#1f5a41"></i></span>paper</button>
+      </div>
+      <div class="mode-wrap">
+        <button class="mode-btn" type="button" id="mode-toggle" aria-haspopup="dialog" aria-expanded="false" aria-label="Theme mode and timezone"><span class="led"></span><span id="mode-label">AUTO</span></button>
+        <div class="theme-pop" id="theme-pop" role="dialog" aria-label="Theme mode and timezone">
+          <div class="pop-label" data-en="Theme mode" data-zh="主题四态">Theme mode</div>
+          <div class="pop-grid">
+            <button class="pop-opt" type="button" data-theme-opt="system" aria-pressed="true" data-en="System" data-zh="跟随系统">System</button>
+            <button class="pop-opt" type="button" data-theme-opt="light" aria-pressed="false" data-en="Light" data-zh="浅色">Light</button>
+            <button class="pop-opt" type="button" data-theme-opt="dark" aria-pressed="false" data-en="Dark" data-zh="深色">Dark</button>
+            <button class="pop-opt" type="button" data-theme-opt="scheduled" aria-pressed="false" data-en="Scheduled" data-zh="定时 07–19">Scheduled</button>
+          </div>
+          <div class="pop-label" data-en="IANA timezone" data-zh="IANA 时区">IANA timezone</div>
+          <select class="tz-picker" id="tz-picker" aria-label="Timezone"></select>
+          <div class="mode-note" id="mode-note"></div>
+        </div>
+      </div>
+      <button class="lang-btn" type="button" id="lang-toggle" aria-label="切换到中文">中文</button>
+      <div class="win-btns" aria-hidden="true">
+        <span><svg viewBox="0 0 11 11"><path d="M1 6h9"/></svg></span>
+        <span><svg viewBox="0 0 11 11"><rect x="1.5" y="1.5" width="8" height="8"/></svg></span>
+        <span class="close"><svg viewBox="0 0 11 11"><path d="M1.5 1.5l8 8M9.5 1.5l-8 8"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="console" id="main">
+    <div class="boot">
+      <pre class="cmdline" data-nocheck><span class="ps"></span>moonlens serve --http :12000 --all <span class="cursor" aria-hidden="true"></span></pre>
+      <pre class="cmdline" data-nocheck><span class="ok">[ok]</span> otlp ingest  <span class="path">POST /v1/traces</span> · eval compare <span class="path">GET /api/compare</span> · training <span class="path">POST /v1/experiments/jsonl</span></pre>
+      <pre class="cmdline" data-nocheck><span class="ok">[ok]</span> targets wasm · wasm-gc · js · native — listening on <span class="seg">http://127.0.0.1:12000</span></pre>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1><span class="l1">TRACE.</span><span class="l2">EVAL.</span><span class="l3">TRAIN.</span></h1>
+        <div class="subline" data-en="ONE SELF-HOSTED TERMINAL FOR EVERY SIGNAL" data-zh="一个自托管终端，收拢所有信号">ONE SELF-HOSTED TERMINAL FOR EVERY SIGNAL</div>
+        <p class="lede" data-en="moonlens takes moontel OTLP traces, mooneval regression reports, and moondl training JSONL, stores them through one open contract, and renders every waterfall, score delta, and loss curve in the same phosphor-lit pane." data-zh="moonlens 接收 moontel 的 OTLP 调用链、mooneval 的评测回归报告与 moondl 的训练 JSONL，通过同一存储契约落盘，并在同一块荧光终端里绘出瀑布图、评分差值与 Loss 曲线。">moonlens takes <b>moontel</b> OTLP traces, <b>mooneval</b> regression reports, and <b>moondl</b> training JSONL, stores them through one open contract, and renders every waterfall, score delta, and loss curve in the same phosphor-lit pane.</p>
+        <div class="actions">
+          <a class="tkey" href="./demo.html" data-en="moonlens demo" data-zh="进入实编工作台">moonlens demo</a>
+          <a class="tkey-ghost" href="./guide.html" data-en="open the guide" data-zh="打开操作指南">open the guide</a>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="monitor">
+          <div class="monitor-head"><span><b>SYSTEM MONITOR</b> · /api/traces/live</span><span class="rec"><i></i>REC</span></div>
+          <div class="monitor-screen">
+            <svg viewBox="0 0 560 268" role="img" aria-label="Live telemetry waveform monitor">
+              <defs>
+                <linearGradient id="wfill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--c1)" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="var(--c1)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="var(--line)" stroke-width="1" opacity=".8">
+                <line x1="0" y1="54" x2="560" y2="54"/><line x1="0" y1="108" x2="560" y2="108"/><line x1="0" y1="162" x2="560" y2="162"/><line x1="0" y1="216" x2="560" y2="216"/>
+                <line x1="93" y1="0" x2="93" y2="240"/><line x1="186" y1="0" x2="186" y2="240"/><line x1="279" y1="0" x2="279" y2="240"/><line x1="372" y1="0" x2="372" y2="240"/><line x1="465" y1="0" x2="465" y2="240"/>
+              </g>
+              <g stroke="var(--line-strong)" stroke-width="1" opacity=".55">
+                <line x1="0" y1="27" x2="8" y2="27"/><line x1="0" y1="81" x2="8" y2="81"/><line x1="0" y1="135" x2="8" y2="135"/><line x1="0" y1="189" x2="8" y2="189"/>
+                <line x1="0" y1="216" x2="560" y2="216"/>
+              </g>
+              <path d="M0 190 C30 186 34 150 62 150 C90 150 92 196 120 196 C148 196 152 108 182 108 C212 108 216 172 246 172 C276 172 282 88 312 88 C342 88 348 160 378 160 C408 160 414 124 444 124 C474 124 480 170 508 170 C530 170 544 156 560 152 L560 240 L0 240 Z" fill="url(#wfill)"/>
+              <path class="g2" d="M0 156 C36 156 44 132 76 132 C108 132 112 142 144 142 C176 142 184 114 220 114 C256 114 262 128 298 128 C334 128 342 104 380 104 C418 104 426 118 464 118 C502 118 520 108 560 108" fill="none" stroke="var(--c2)" stroke-width="1.8" stroke-dasharray="6 5" opacity=".9"/>
+              <path class="g3" d="M0 64 C40 72 54 110 96 122 C138 134 152 156 196 168 C240 180 258 190 304 198 C350 206 372 206 418 202 C464 198 508 172 560 142" fill="none" stroke="var(--c3)" stroke-width="2.4"/>
+              <path class="g1" d="M0 138 C26 138 36 112 62 112 C88 112 94 150 122 150 C150 150 158 66 188 66 C218 66 222 128 252 128 C282 128 290 44 320 44 C350 44 356 118 386 118 C416 118 424 82 454 82 C484 82 494 128 522 128 C540 128 550 114 560 110" fill="none" stroke="var(--c1)" stroke-width="2.6"/>
+              <circle cx="320" cy="44" r="4" fill="var(--c1)"/>
+              <circle cx="320" cy="44" r="4" fill="none" stroke="var(--c1)" class="end-ping"/>
+              <g font-size="9" fill="var(--faint)" letter-spacing="1.2">
+                <text x="4" y="256">CH1 TRACE</text><text x="92" y="256" fill="var(--c2)">CH2 EVAL</text><text x="176" y="256" fill="var(--c3)">CH3 LOSS</text>
+                <text x="556" y="256" text-anchor="end">STEP / REV</text>
+              </g>
+            </svg>
+          </div>
+          <div class="monitor-foot">
+            <div><small>SPANS</small><b class="c1">3</b></div>
+            <div><small>TOKENS</small><b class="c2">240</b></div>
+            <div><small>EVAL Δ</small><b class="c2">+0.150</b></div>
+            <div><small>LAST LOSS</small><b class="c3">0.420</b></div>
+          </div>
+        </div>
+        <div class="monitor-log">
+          <pre class="cmdline" data-nocheck><span class="ps"></span>lens trace t1 <span class="flag">--waterfall</span> <span class="ok">→ 3 spans · 240 tokens</span></pre>
+          <pre class="cmdline" data-nocheck><span class="ps"></span>lens eval compare mmlu-demo <span class="ok">→ +0.150 mean</span></pre>
+          <pre class="cmdline" data-nocheck><span class="ps"></span>lens train plot r1 <span class="flag">--metric</span> loss <span class="ok">→ 10 points · ema 0.541</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: waterfall -->
+    <section class="section" id="waterfall">
+      <div class="pane-head">
+        <span class="no">01</span>
+        <span class="ttl" data-en="Trace waterfall" data-zh="调用链瀑布图">Trace waterfall</span>
+        <span class="meta">build_waterfall · render_span_waterfall_svg · 3 SPANS · 240 TOKENS</span>
+      </div>
+      <div class="pane">
+        <div class="cmdbar"><pre class="cmdline" data-nocheck><span class="ps"></span>lens trace t1 <span class="flag">--waterfall</span> <span class="flag">--tokens</span></pre></div>
+        <div class="wf-body">
+          <div class="wf-chart">
+            <svg class="wf-svg" viewBox="0 0 900 300" role="img" aria-label="Span waterfall: agent.run 250 ms, llm.chat 150 ms, tool.search 50 ms">
+              <g fill="var(--surface-2)" opacity=".7">
+                <rect x="16" y="44" width="868" height="44"/><rect x="16" y="116" width="868" height="44"/><rect x="16" y="188" width="868" height="44"/>
+              </g>
+              <g stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4">
+                <line x1="190" y1="28" x2="190" y2="242"/><line x1="315" y1="28" x2="315" y2="242"/><line x1="440" y1="28" x2="440" y2="242"/>
+                <line x1="565" y1="28" x2="565" y2="242"/><line x1="690" y1="28" x2="690" y2="242"/><line x1="815" y1="28" x2="815" y2="242"/>
+              </g>
+              <line x1="190" y1="244" x2="870" y2="244" stroke="var(--line-strong)" stroke-width="1"/>
+              <g font-size="9.5" fill="var(--muted)" letter-spacing=".6">
+                <text x="190" y="264" text-anchor="middle">0</text><text x="315" y="264" text-anchor="middle">50</text><text x="440" y="264" text-anchor="middle">100</text>
+                <text x="565" y="264" text-anchor="middle">150</text><text x="690" y="264" text-anchor="middle">200</text><text x="815" y="264" text-anchor="middle">250</text>
+                <text x="872" y="264" fill="var(--faint)">ms</text>
+              </g>
+              <g stroke="var(--line-strong)" stroke-width="1">
+                <line x1="190" y1="244" x2="190" y2="249"/><line x1="315" y1="244" x2="315" y2="249"/><line x1="440" y1="244" x2="440" y2="249"/>
+                <line x1="565" y1="244" x2="565" y2="249"/><line x1="690" y1="244" x2="690" y2="249"/><line x1="815" y1="244" x2="815" y2="249"/>
+              </g>
+              <g>
+                <text x="18" y="62" font-size="13" font-weight="700" fill="var(--ink)">agent.run</text>
+                <text x="18" y="78" font-size="9" fill="var(--muted)">root · depth 0 · 120 tok</text>
+                <text x="18" y="134" font-size="13" font-weight="700" fill="var(--ink)">llm.chat</text>
+                <text x="18" y="150" font-size="9" fill="var(--muted)">inline · depth 1 · 90 tok</text>
+                <text x="18" y="206" font-size="13" font-weight="700" fill="var(--ink)">tool.search</text>
+                <text x="18" y="222" font-size="9" fill="var(--muted)">tool · depth 2 · 30 tok</text>
+              </g>
+              <g class="g1"><rect x="190" y="52" width="625" height="28" fill="var(--c1)" opacity=".93" class="grow"/></g>
+              <g class="g2"><rect x="240" y="124" width="375" height="28" fill="var(--c2)" opacity=".9" class="grow d1"/></g>
+              <g class="g3"><rect x="315" y="196" width="125" height="28" fill="var(--c3)" opacity=".9" class="grow d2"/></g>
+              <g font-size="10.5" font-weight="700" fill="var(--surface)">
+                <text x="801" y="70" text-anchor="end">250.0 ms · 100.0%</text>
+                <text x="601" y="142" text-anchor="end">150.0 ms · 60.0%</text>
+                <text x="428" y="214" text-anchor="end" font-size="9.5">50.0 ms</text>
+              </g>
+              <g fill="var(--surface)">
+                <rect x="190" y="52" width="3" height="28"/><rect x="240" y="124" width="3" height="28"/><rect x="315" y="196" width="3" height="28"/>
+              </g>
+              <g stroke="var(--line-strong)" stroke-width="1.4" fill="none">
+                <path d="M16 38v-8h8"/><path d="M884 38v-8h-8"/><path d="M16 236v8h8"/><path d="M884 236v8h-8"/>
+              </g>
+            </svg>
+          </div>
+          <aside class="wf-side">
+            <div class="stat"><small>WALL DURATION</small><b>250.0<i>ms</i></b><div class="bar-mini"><i style="--w:100%"></i></div></div>
+            <div class="stat s2"><small>TOP CHILD SHARE</small><b>60.0<i>%</i></b><div class="bar-mini"><i style="--w:60%"></i></div></div>
+            <div class="stat s3"><small>TOKENS TOTAL</small><b>240<i>root 120</i></b><div class="bar-mini"><i style="--w:50%"></i></div></div>
+            <div class="cmt">offset 0.0 / 20.0 / 50.0 ms<br>depth 0 → 1 → 2<br>status OK · OK · OK</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: eval regression -->
+    <section class="section" id="eval">
+      <div class="pane-head">
+        <span class="no c2">02</span>
+        <span class="ttl" data-en="Eval regression" data-zh="评测回归对比">Eval regression</span>
+        <span class="meta">DATASET mmlu-demo · 20 CASES · 2 RUNS</span>
+      </div>
+      <div class="pane">
+        <div class="cmdbar"><pre class="cmdline" data-nocheck><span class="ps"></span>lens eval compare <span class="seg">mmlu-demo</span> <span class="flag">--baseline</span> run-a <span class="flag">--candidate</span> run-b</pre></div>
+        <div class="eval-body">
+          <div class="eval-left">
+            <table class="term-table">
+              <caption>COMPARISON TABLE · mooneval.Report → store.list_eval_rows</caption>
+              <thead><tr><th>RUN</th><th style="text-align:right">MEAN</th><th style="text-align:right">PASS RATE</th><th style="text-align:right">DELTA</th><th style="text-align:right">N</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="run">run-a<span class="tag">baseline</span><i>exact scorer · 15 / 20 passed</i></td>
+                  <td class="num">0.750</td><td class="num">0.750</td><td class="num" style="color:var(--faint)">—</td><td class="num">20</td>
+                </tr>
+                <tr>
+                  <td class="run">run-b<span class="tag cand">candidate</span><i>exact scorer · 18 / 20 passed</i></td>
+                  <td class="num" style="color:var(--c2)">0.900</td><td class="num" style="color:var(--c2)">0.900</td><td class="up">+0.150</td><td class="num">20</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="eval-note"><span class="ok">[pass]</span> candidate wins on mean and pass rate; run it live in the <a class="inline" href="./demo.html#demo-eval" style="color:var(--c3)">workbench</a>. Rendered from <code>render_eval_regression_svg</code>.</p>
+          </div>
+          <div class="eval-right">
+            <svg class="eval-svg" viewBox="0 0 560 272" role="img" aria-label="Eval regression bars: mean 0.750 to 0.900, pass rate 0.750 to 0.900">
+              <g stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4">
+                <line x1="70" y1="26" x2="70" y2="224"/><line x1="185" y1="26" x2="185" y2="224"/><line x1="300" y1="26" x2="300" y2="224"/><line x1="415" y1="26" x2="415" y2="224"/><line x1="530" y1="26" x2="530" y2="224"/>
+              </g>
+              <line x1="70" y1="224" x2="530" y2="224" stroke="var(--line-strong)"/>
+              <g font-size="9" fill="var(--muted)">
+                <text x="70" y="242" text-anchor="middle">0</text><text x="185" y="242" text-anchor="middle">0.25</text><text x="300" y="242" text-anchor="middle">0.50</text><text x="415" y="242" text-anchor="middle">0.75</text><text x="530" y="242" text-anchor="middle">1.00</text>
+              </g>
+              <text x="12" y="58" font-size="11" font-weight="700" fill="var(--ink)">mean</text>
+              <text x="12" y="72" font-size="8.5" fill="var(--faint)">0.750 → 0.900</text>
+              <rect x="70" y="44" width="345" height="14" fill="var(--c2)" opacity=".28"/>
+              <rect x="70" y="64" width="414" height="14" fill="var(--c2)" opacity=".95" class="g2"/>
+              <text x="424" y="55" font-size="9.5" fill="var(--muted)">0.750</text>
+              <text x="493" y="75" font-size="10" font-weight="700" fill="var(--c2)">0.900</text>
+              <text x="12" y="142" font-size="11" font-weight="700" fill="var(--ink)">pass</text>
+              <text x="12" y="156" font-size="8.5" fill="var(--faint)">0.750 → 0.900</text>
+              <rect x="70" y="128" width="345" height="14" fill="var(--c1)" opacity=".24"/>
+              <rect x="70" y="148" width="414" height="14" fill="var(--c1)" opacity=".95" class="g1"/>
+              <text x="424" y="139" font-size="9.5" fill="var(--muted)">0.750</text>
+              <text x="493" y="159" font-size="10" font-weight="700" fill="var(--c1)">0.900</text>
+              <g stroke="var(--faint)" stroke-width="1" stroke-dasharray="2 2">
+                <path d="M431 38v4M431 84v-4M431 40v42"/><path d="M431 122v4M431 168v-4M431 124v42"/>
+              </g>
+              <text x="438" y="34" font-size="9" font-weight="700" fill="var(--c2)">+0.150</text>
+              <text x="438" y="118" font-size="9" font-weight="700" fill="var(--c1)">+0.150</text>
+              <g font-size="8.5" fill="var(--muted)">
+                <rect x="70" y="256" width="10" height="8" fill="var(--c2)" opacity=".28"/><text x="85" y="263">run-a baseline</text>
+                <rect x="180" y="256" width="10" height="8" fill="var(--c2)"/><text x="195" y="263">run-b candidate</text>
+              </g>
+            </svg>
+            <div class="delta-card"><div><small>MEAN IMPROVEMENT</small><span style="display:block">run-b − run-a</span></div><b>+0.150</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: training loss -->
+    <section class="section" id="loss">
+      <div class="pane-head">
+        <span class="no c3">03</span>
+        <span class="ttl" data-en="Training loss" data-zh="训练 Loss 曲线">Training loss</span>
+        <span class="meta">render_loss_curve_svg · summarize_run · 10 POINTS · α 0.5</span>
+      </div>
+      <div class="pane">
+        <div class="cmdbar"><pre class="cmdline" data-nocheck><span class="ps"></span>lens train plot <span class="seg">r1</span> <span class="flag">--metric</span> loss <span class="flag">--ema</span> 0.5</pre></div>
+        <div class="loss-body">
+          <div class="loss-chart">
+            <svg class="loss-svg" viewBox="0 0 900 344" role="img" aria-label="Training loss curve from 2.0 down to 0.420 with EMA 0.541">
+              <defs>
+                <linearGradient id="lossFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--c3)" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="var(--c3)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="var(--line)" stroke-width="1">
+                <line x1="64" y1="37" x2="872" y2="37" stroke-dasharray="2 4"/>
+                <line x1="64" y1="98" x2="872" y2="98" stroke-dasharray="2 4"/>
+                <line x1="64" y1="160" x2="872" y2="160" stroke-dasharray="2 4"/>
+                <line x1="64" y1="221" x2="872" y2="221" stroke-dasharray="2 4"/>
+              </g>
+              <g stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4">
+                <line x1="199" y1="22" x2="199" y2="282"/><line x1="333" y1="22" x2="333" y2="282"/><line x1="468" y1="22" x2="468" y2="282"/><line x1="603" y1="22" x2="603" y2="282"/><line x1="737" y1="22" x2="737" y2="282"/>
+              </g>
+              <g stroke="var(--line-strong)" stroke-width="1.2">
+                <line x1="64" y1="22" x2="64" y2="282"/><line x1="64" y1="282" x2="872" y2="282"/>
+              </g>
+              <g font-size="9.5" fill="var(--muted)">
+                <text x="54" y="41" text-anchor="end">2.0</text><text x="54" y="102" text-anchor="end">1.6</text>
+                <text x="54" y="164" text-anchor="end">1.2</text><text x="54" y="225" text-anchor="end">0.8</text><text x="54" y="286" text-anchor="end">0.4</text>
+              </g>
+              <g font-size="9.5" fill="var(--muted)">
+                <text x="64" y="302" text-anchor="middle">0</text><text x="333" y="302" text-anchor="middle">3</text><text x="603" y="302" text-anchor="middle">6</text><text x="872" y="302" text-anchor="middle">9</text>
+                <text x="884" y="302" fill="var(--faint)">step</text>
+              </g>
+              <path d="M64 37 C110 55 120 80 154 95 S210 120 244 132 S300 152 333 163 S390 180 423 187 S480 200 513 209 S570 220 603 227 S660 238 692 244 S750 254 782 259 S840 270 872 279 L872 282 L64 282 Z" fill="url(#lossFill)"/>
+              <path class="g2" d="M64 37 C105 48 120 58 154 66 S210 86 244 99 S300 118 333 131 S390 148 423 159 S480 175 513 184 S570 197 603 205 S660 217 692 225 S750 234 782 242 S840 253 872 260" fill="none" stroke="var(--c2)" stroke-width="2" stroke-dasharray="7 5"/>
+              <path class="g3" d="M64 37 C110 55 120 80 154 95 S210 120 244 132 S300 152 333 163 S390 180 423 187 S480 200 513 209 S570 220 603 227 S660 238 692 244 S750 254 782 259 S840 270 872 279" fill="none" stroke="var(--c3)" stroke-width="2.8" stroke-linecap="round"/>
+              <g fill="var(--surface)" stroke="var(--c3)" stroke-width="1.8">
+                <circle cx="154" cy="95" r="3.2"/><circle cx="244" cy="132" r="3.2"/><circle cx="333" cy="163" r="3.2"/><circle cx="423" cy="187" r="3.2"/><circle cx="513" cy="209" r="3.2"/><circle cx="603" cy="227" r="3.2"/><circle cx="692" cy="244" r="3.2"/><circle cx="782" cy="259" r="3.2"/>
+              </g>
+              <circle cx="872" cy="279" r="4.5" fill="var(--c3)"/>
+              <circle cx="872" cy="279" r="4.5" fill="none" stroke="var(--c3)" class="end-ping"/>
+              <circle cx="872" cy="260" r="3.4" fill="var(--c2)"/>
+              <g>
+                <path d="M866 279 L830 254 H768" fill="none" stroke="var(--c3)" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect x="668" y="238" width="100" height="30" fill="var(--surface-2)" stroke="var(--c3)" stroke-width="1"/>
+                <text x="678" y="257" font-size="11" font-weight="700" fill="var(--c3)">last 0.420</text>
+              </g>
+              <g>
+                <path d="M866 260 L846 226 H768" fill="none" stroke="var(--c2)" stroke-width="1" stroke-dasharray="3 3"/>
+                <rect x="670" y="210" width="98" height="30" fill="var(--surface-2)" stroke="var(--c2)" stroke-width="1"/>
+                <text x="680" y="229" font-size="11" font-weight="700" fill="var(--c2)">ema 0.541</text>
+              </g>
+              <g stroke="var(--line-strong)" stroke-width="1.4" fill="none">
+                <path d="M64 28v-8h8"/><path d="M872 28v-8h-8"/><path d="M64 276v8h8"/><path d="M872 276v8h-8"/>
+              </g>
+            </svg>
+          </div>
+          <aside class="loss-side">
+            <div class="stat"><small>LAST LOSS</small><b>0.420<i>step 9</i></b><div class="bar-mini"><i style="--w:21%"></i></div></div>
+            <div class="stat s2"><small>EMA α 0.5</small><b>0.541</b><div class="bar-mini"><i style="--w:27%"></i></div></div>
+            <div class="stat"><small>START → MIN</small><b>2.00<i>→ 0.420</i></b><div class="bar-mini"><i style="--w:100%"></i></div></div>
+            <div class="legend"><span><i></i>loss (moondl JSONL)</span><span><i class="ema"></i>ema alpha 0.5</span></div>
+            <div class="pill">summarize_run · count 10</div>
+            <div class="cmt">points from <code>ingest_training_jsonl</code><br>metric loss · run r1<br>also tracks grad_norm · lr · throughput</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: ingest -->
+    <section class="section" id="intake">
+      <div class="pane-head">
+        <span class="no">04</span>
+        <span class="ttl" data-en="Signal intake" data-zh="信号接入">Signal intake</span>
+        <span class="meta">MOONAPI · MOONASGI · HTTP :12000</span>
+      </div>
+      <div class="pane">
+        <div class="ingest-body">
+          <pre class="cmdline" data-nocheck style="padding:10px 0 12px"><span class="ps"></span>lens replay <span class="flag">--otlp</span> <span class="flag">--eval</span> <span class="flag">--jsonl</span> <span class="ok">→ 3 spans · 2 rows · 40 points</span></pre>
+          <div class="ingest-grid">
+            <a class="ingest-cell" href="./guide.html#api">
+              <span class="method">POST</span>
+              <code>/v1/traces</code>
+              <small data-en="OTLP protobuf-JSON traces → lens_spans · accepts moontel/otlp output, returns ingested_spans." data-zh="OTLP JSON 调用链 → lens_spans · 接收 moontel/otlp 输出，返回 ingested_spans。">OTLP protobuf-JSON traces → lens_spans · accepts moontel/otlp output, returns ingested_spans.</small>
+            </a>
+            <a class="ingest-cell" href="./guide.html#api">
+              <span class="method post">POST</span>
+              <code>/v1/experiments/jsonl</code>
+              <small data-en="moondl JSONL → lens_metrics · reads loss, grad_norm, lr, throughput per step, returns ingested_points." data-zh="moondl JSONL → lens_metrics · 读取每步 loss、grad_norm、lr、throughput，返回 ingested_points。">moondl JSONL → lens_metrics · reads loss, grad_norm, lr, throughput per step, returns ingested_points.</small>
+            </a>
+            <a class="ingest-cell" href="./guide.html#api">
+              <span class="method get">GET</span>
+              <code>/api/compare</code>
+              <small data-en="mooneval report rows → lens_evals · returns mean, pass_rate and count for regression comparison." data-zh="mooneval 报告行 → lens_evals · 返回 mean、pass_rate、count 供回归对比。">mooneval report rows → lens_evals · returns mean, pass_rate and count for regression comparison.</small>
+            </a>
+          </div>
+        </div>
+        <div class="foot-links" style="padding:18px 18px 20px;border-top:1px solid var(--line)">
+          <span>MOONLENS · APACHE-2.0 · SELF-HOSTED · MOONBITSTACK</span>
+          <span><a href="https://github.com/moonbitstack/moonlens">github.com/moonbitstack/moonlens ↗</a></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="statusbar">
+    <span class="alt keep"><b>[lens]</b> 0:telemetry</span>
+    <span class="keep">● LIVE</span>
+    <span class="keep">spans <b>3</b></span>
+    <span class="keep">tokens <b>240</b></span>
+    <span class="keep">eval <b>+0.150</b></span>
+    <span class="keep">loss <b>0.420</b></span>
+    <span class="grow" aria-hidden="true"></span>
+    <span class="alt keep">ver <b id="m-ver">v0.1.1</b></span>
+    <span><a href="./guide.html">guide</a></span>
+    <span><a href="./api.html">api</a></span>
+    <span><a href="./demo.html">workbench</a></span>
+    <span><a href="https://github.com/moonbitstack/moonlens">github ↗</a></span>
+    <span>UTF-8 · LF</span>
+  </div>
+</div>
+</div>
+</body>
+</html>

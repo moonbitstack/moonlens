@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="moonlens">
+  <defs>
+    <linearGradient id="lens-stroke" x1=".08" y1=".15" x2=".92" y2=".85">
+      <stop offset="0" stop-color="#0f9f6a"/>
+      <stop offset=".55" stop-color="#159bb0"/>
+      <stop offset="1" stop-color="#1f8fb8"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 32 C14 12.5 50 12.5 60 32 C50 51.5 14 51.5 4 32 Z" fill="none" stroke="url(#lens-stroke)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M13 32 H18 M50 23 H55 M50 41 H55" fill="none" stroke="url(#lens-stroke)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M23.5 22.5 L35 32 L23.5 41.5" fill="none" stroke="url(#lens-stroke)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43.5 42 V22.5" fill="none" stroke="#c9861a" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="43.5" cy="45.5" r="2.7" fill="#c9861a"/>
+</svg>
