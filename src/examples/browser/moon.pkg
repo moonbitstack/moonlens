@@ -1,0 +1,15 @@
+supported_targets = "js"
+
+pkgtype(kind: "foreign_library")
+
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/mooneval",
+  "moonbitstack/moonegui/surf" @egui_surf,
+  "moonbitstack/moonlens",
+  "moonbitstack/moonlens/ui" @lens_ui,
+  "moonbitstack/moonpane/surf" @pane_surf,
+  "moonbitstack/moonsurf/spec" @surf_spec,
+  "moonbitstack/moontel/otlp",
+  "moonbitstack/moontel/trace",
+}
