@@ -282,15 +282,16 @@ def check_assets() -> None:
     if "supported_targets" in moonmod:
         fail("moon.mod", "supported_targets must not be declared at module level")
 
-    logo = DOCS / "assets" / "logo.svg"
-    if not logo.exists():
-        fail("assets/logo.svg", "missing")
-    else:
-        svg = read(logo)
-        if "viewBox" not in svg or "xmlns" not in svg:
-            fail("assets/logo.svg", "needs viewBox and xmlns")
-        if "currentColor" in svg:
-            fail("assets/logo.svg", "currentColor does not survive use as a favicon")
+    for asset in ("logo.svg", "logo-b.svg", "logo-c.svg"):
+        logo = DOCS / "assets" / asset
+        if not logo.exists():
+            fail(f"assets/{asset}", "missing")
+        else:
+            svg = read(logo)
+            if "viewBox" not in svg or "xmlns" not in svg:
+                fail(f"assets/{asset}", "needs viewBox and xmlns")
+            if "currentColor" in svg:
+                fail(f"assets/{asset}", "currentColor does not survive use as a favicon")
 
     readme = read(ROOT / "README.md")
     if "docs/assets/logo.svg" not in readme:
@@ -313,6 +314,9 @@ def check_assets() -> None:
             "hour >= 7 && hour < 19",
             "Intl.supportedValuesOf",
             "data-theme-opt",
+            "logo-b.svg",
+            "logo-c.svg",
+            "0.02",
             "Ctrl",
         ]:
             if needle not in js and needle != "Ctrl":

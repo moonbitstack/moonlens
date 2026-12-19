@@ -6,6 +6,7 @@
   const TZ_KEY = "moonlens_timezone";
   const LANG_KEY = "moonlens_language";
   const SCHEME_KEY = "moonlens_dark_scheme";
+  const LOGO_KEY = "moonlens_logo_variant";
   const DARK_SCHEMES = ["cmd", "powershell", "phosphor"];
   const FALLBACK_ZONES = [
     "UTC", "Asia/Shanghai", "Asia/Tokyo", "Asia/Singapore", "Asia/Kolkata",
@@ -142,6 +143,32 @@
     }
     paintTheme(false);
     window.dispatchEvent(new CustomEvent("moonlens-lang", { detail: { lang } }));
+  }
+
+  // Easter egg: candidate B and candidate C each appear on a 2% roll, held for
+  // the browser session so navigation keeps the same mark. ?logo=a|b|c forces one
+  // for testing without consuming the roll.
+  function pickLogoVariant() {
+    const forced = new URLSearchParams(location.search).get("logo");
+    if (forced === "a" || forced === "b" || forced === "c") return forced;
+    const saved = store(LOGO_KEY);
+    if (saved === "a" || saved === "b" || saved === "c") return saved;
+    const roll = Math.random();
+    const variant = roll < 0.02 ? "b" : roll < 0.04 ? "c" : "a";
+    store(LOGO_KEY, variant);
+    return variant;
+  }
+
+  function paintLogo(variant) {
+    root.dataset.logo = variant;
+    if (variant === "a") return;
+    const file = variant === "b" ? "./assets/logo-b.svg" : "./assets/logo-c.svg";
+    document.querySelectorAll(".app-mark img").forEach((img) => {
+      img.setAttribute("src", file);
+    });
+    document.querySelectorAll('link[rel="icon"]').forEach((link) => {
+      link.setAttribute("href", file);
+    });
   }
 
   function fillZones() {
@@ -281,6 +308,7 @@
       }
     });
 
+    paintLogo(pickLogoVariant());
     paintLang(false);
     paintTheme(false);
   }

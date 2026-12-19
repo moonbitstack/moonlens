@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="moonlens">
+  <defs>
+    <linearGradient id="c-frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c7cf6"/>
+      <stop offset="1" stop-color="#1f8fc4"/>
+    </linearGradient>
+  </defs>
+  <path d="M896 928H128a32 32 0 0 1-32-32V128a32 32 0 0 1 32-32h384a32 32 0 0 1 32 32v224h352a32 32 0 0 1 32 32v512a32 32 0 0 1-32 32zM160 864h704V416H512a32 32 0 0 1-32-32V160H160z" fill="url(#c-frame)"/>
+  <path d="M640 128h256v128h-256z" fill="#c9861a"/>
+  <path d="M896 288h-256a32 32 0 0 1-32-32V128a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v128a32 32 0 0 1-32 32z m-224-64h192V160h-192zM768 800H256a32 32 0 0 1-32-32v-288a32 32 0 0 1 64 0v256h480a32 32 0 0 1 0 64z" fill="url(#c-frame)"/>
+  <rect x="336" y="656" width="64" height="144" rx="32" fill="#c9861a"/>
+  <rect x="480" y="576" width="64" height="224" rx="32" fill="#12a56e"/>
+  <rect x="624" y="496" width="64" height="304" rx="32" fill="#1f8fc4"/>
+</svg>

@@ -186,7 +186,7 @@ code { font-family: var(--mono); }
 }
 .term-top { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; background: var(--surface-2); border-bottom: 1px solid var(--line); position: relative; z-index: 60; }
 .app-mark { display: flex; align-items: center; gap: 9px; padding: 0 14px; border-right: 1px solid var(--line); }
-.app-mark img { width: 20px; height: 20px; display: block; }
+.app-mark img { width: 24px; height: 24px; display: block; }
 .app-mark b { font-size: 10px; font-weight: 700; letter-spacing: .2em; color: var(--muted); }
 .tabs { display: flex; align-items: stretch; min-width: 0; flex: 1 1 auto; }
 .tab {
