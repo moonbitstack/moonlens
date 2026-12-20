@@ -67,6 +67,10 @@ Mount the routes with `build_api(store)` or adapt them to an ASGI server with `t
 
 `schema_ddl(dialect)` creates four tables: `lens_spans`, `lens_runs`, `lens_metrics` and `lens_evals`. `DbLensStore::init_schema(dialect)` executes the statements through a `moondb.Driver`.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_lens_ref.py`, `moon test` conformance suite.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
