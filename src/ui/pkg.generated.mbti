@@ -10,7 +10,13 @@ import {
 // Values
 pub fn build_dashboard_app(&@store.LensStore, tab? : LensTab, trace_id? : String, run_id? : String, metric? : String) -> @surf.EguiApp
 
+pub fn drift_psi(ArrayView[Double], ArrayView[Double]) -> Double
+
+pub fn jensen_shannon(ArrayView[Double], ArrayView[Double]) -> Double
+
 pub fn rasterize_dashboard(@surf.EguiApp, width? : Int32, height? : Int32) -> (@spec.Frame, Array[Byte]) raise
+
+pub fn render_drift_svg(ArrayView[String], ArrayView[Double], ArrayView[Double], width? : Double, height? : Double) -> String
 
 pub fn render_eval_regression_svg(ArrayView[@store.EvalComparisonRow], width? : Double, height? : Double) -> String
 

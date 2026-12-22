@@ -1,6 +1,6 @@
 name = "moonbitstack/moonlens"
 
-version = "0.1.4"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -30,7 +30,6 @@ keywords = [
   "moontel",
   "moonplot",
   "moonegui",
-  "moonbit",
 ]
 
 description = "Self-hosted OTLP observability and experiment comparison platform for MoonBit: unifies agent traces, mooneval regressions, and moondl training curves."
@@ -41,8 +40,8 @@ import {
   "moonbitstack/moondb@0.4.6",
   "moonbitstack/moonorm@0.13.0",
   "moonbitstack/moontel@0.3.8",
-  "moonbitstack/mooneval@0.1.3",
-  "moonbitstack/moonplot@0.2.3",
+  "moonbitstack/mooneval@0.2.0",
+  "moonbitstack/moonplot@0.2.4",
   "moonbitstack/moonegui@0.5.4",
   "moonbitstack/moonpane@0.4.4",
   "moonbitstack/moonapp@0.3.4",

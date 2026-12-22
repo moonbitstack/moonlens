@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonlens/annot"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn should_sample(String, Double) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct AnnotItem {
+  id : String
+  trace_id : String
+  input : String
+  output : String
+  score : Double
+  expected : String?
+  reviewed : Bool
+  note : String
+}
+
+pub struct AnnotQueue {
+  items : Array[AnnotItem]
+}
+pub fn AnnotQueue::export_jsonl(Self) -> String
+pub fn AnnotQueue::new() -> Self
+pub fn AnnotQueue::pending_below(Self, Double) -> Array[AnnotItem]
+pub fn AnnotQueue::push(Self, String, String, String, String, score? : Double) -> Unit
+pub fn AnnotQueue::review(Self, String, String, Double, note? : String) -> Bool
+
+pub(all) struct OnlineRule {
+  name : String
+  sample_rate : Double
+  alert_threshold : Double
+  scorer : (String) -> Double
+}
+pub fn OnlineRule::evaluate(Self, String, String) -> (Double, Bool)?
+
+// Type aliases
+
+// Traits

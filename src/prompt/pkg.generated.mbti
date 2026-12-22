@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonlens/prompt"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn diff_prompts(PromptVersion, PromptVersion) -> PromptDiff
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct PromptDiff {
+  name : String
+  from_version : Int32
+  to_version : Int32
+  template_changed : Bool
+  added_vars : Array[String]
+  removed_vars : Array[String]
+  changed_meta : Array[String]
+}
+
+pub struct PromptRegistry {
+  versions : Map[String, Array[PromptVersion]]
+  aliases : Map[String, Int32]
+}
+pub fn PromptRegistry::commit(Self, String, String, variables? : Array[String], metadata? : Map[String, String]) -> PromptVersion
+pub fn PromptRegistry::count(Self, String) -> Int32
+pub fn PromptRegistry::get_label(Self, String, String) -> PromptVersion?
+pub fn PromptRegistry::get_version(Self, String, Int32) -> PromptVersion?
+pub fn PromptRegistry::new() -> Self
+pub fn PromptRegistry::promote(Self, String, Int32, String) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct PromptVersion {
+  name : String
+  version : Int32
+  template : String
+  variables : Array[String]
+  metadata : Map[String, String]
+}
+
+// Type aliases
+
+// Traits

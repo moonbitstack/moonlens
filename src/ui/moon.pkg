@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/math",
   "moonbitstack/moonegui/surf" @egui_surf,
   "moonbitstack/moonegui/widget" @egui_widget,
   "moonbitstack/moongfx/surf" @gfx_surf,

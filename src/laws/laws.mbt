@@ -56,3 +56,27 @@ pub fn law_eval_delta_antisymmetric(
 } {
   cand_milli - base_milli + (base_milli - cand_milli)
 }
+
+///|
+/// Percentile monotonicity: p50 <= p95 <= p99.
+pub fn law_percentiles_ordered(
+  p50 : Int32,
+  p95 : Int32,
+  p99 : Int32,
+) -> Bool where {
+  proof_require: p50 <= p95 && p95 <= p99,
+  proof_ensure: res => res,
+} {
+  p50 <= p99
+}
+
+///|
+/// Prompt registry version strictly increases after each commit.
+pub fn law_version_monotonic(
+  prev : Int32,
+) -> Int32 where {
+  proof_require: prev >= 0 && prev < 1000000,
+  proof_ensure: next => next > prev,
+} {
+  prev + 1
+}

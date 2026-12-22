@@ -11,9 +11,13 @@ import {
 // Values
 pub fn build_waterfall(ArrayView[SpanRecord]) -> (Array[WaterfallRow], Int32)
 
+pub fn latency_percentiles(ArrayView[WaterfallRow]) -> (Double, Double, Double)
+
 pub fn schema_ddl(@query.Dialect) -> Array[String]
 
 pub fn summarize_run(String, String, ArrayView[MetricPoint], alpha? : Double) -> RunSummary raise Refused
+
+pub fn trace_token_totals(ArrayView[SpanRecord]) -> Map[String, Int32]
 
 // Errors
 #derive(Eq, @debug.Debug)
