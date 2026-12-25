@@ -41,3 +41,34 @@ pub fn OnlineRule::evaluate(
   let score = (self.scorer)(output)
   Some((score, score < self.alert_threshold))
 }
+
+///|
+/// Monitor online evaluation score drift against a `baseline` distribution via
+/// `moonstat` PSI and two-sample Kolmogorov-Smirnov test, returning
+/// `(psi_value, ks_p_value, drifted)`.
+pub fn detect_score_drift(
+  baseline : ArrayView[Double],
+  current : ArrayView[Double],
+  alpha~ : Double = 0.05,
+  bins~ : Int32 = 10,
+) -> (Double, Double, Bool) raise @stat_spec.Refused {
+  let psi_val = @moonstat.psi(baseline, current, bins~)
+  let ks = @moonstat.ks_2samp(baseline, current)
+  (psi_val, ks.p_value, ks.p_value < alpha || psi_val > 0.25)
+}
+
+///|
+/// Cluster production query/trace embedding vectors into density clusters via
+/// `moonml/cluster.DBSCAN`.
+pub fn cluster_trace_embeddings(
+  embeddings : Array[Array[Double]],
+  eps~ : Double = 0.5,
+  min_samples~ : Int32 = 2,
+) -> Array[Int32] raise @ml_spec.Refused {
+  if embeddings.is_empty() {
+    return []
+  }
+  let mat = @ml_spec.matrix_from_rows(embeddings)
+  let model = @cluster.DBSCAN::new(eps~, min_samples~)
+  model.fit_predict(mat)
+}

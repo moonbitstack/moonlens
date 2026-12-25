@@ -111,3 +111,13 @@ pub fn AnnotQueue::export_jsonl(self : AnnotQueue) -> String {
   }
   lines.join("\n")
 }
+
+///|
+/// Convert reviewed annotation records directly into a `moondata` `DataFrame`
+/// for downstream evaluation or fine-tuning dataset pipelines.
+pub fn AnnotQueue::to_dataframe(
+  self : AnnotQueue,
+) -> @col.DataFrame raise @col.Refused {
+  let ndjson = self.export_jsonl()
+  @moondata.read_ndjson(ndjson[:])
+}

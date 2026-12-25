@@ -1,12 +1,17 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonlens/annot"
 
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moondata/col",
 }
 
 // Values
+pub fn cluster_trace_embeddings(Array[Array[Double]], eps? : Double, min_samples? : Int32) -> Array[Int32] raise @moonbitstack/moonml/spec.Refused
+
+pub fn detect_score_drift(ArrayView[Double], ArrayView[Double], alpha? : Double, bins? : Int32) -> (Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused
+
 pub fn should_sample(String, Double) -> Bool
 
 // Errors
@@ -32,6 +37,7 @@ pub fn AnnotQueue::new() -> Self
 pub fn AnnotQueue::pending_below(Self, Double) -> Array[AnnotItem]
 pub fn AnnotQueue::push(Self, String, String, String, String, score? : Double) -> Unit
 pub fn AnnotQueue::review(Self, String, String, Double, note? : String) -> Bool
+pub fn AnnotQueue::to_dataframe(Self) -> @col.DataFrame raise @col.Refused
 
 pub(all) struct OnlineRule {
   name : String
