@@ -261,12 +261,7 @@ test "TCAV, DiCE, KnnShapley, TracIn and mech SVG renderers" {
     target_val: 5.0,
     margin: 0.1,
   }
-  let dice = @moonlens.generate_dice(
-    [1.0, 0.0, 0.0],
-    [1.0, 2.0, 2.0],
-    0.0,
-    cfg,
-  )
+  let dice = @moonlens.generate_dice([1.0, 0.0, 0.0], [1.0, 2.0, 2.0], 0.0, cfg)
   assert_eq(dice.valid_count, 2)
   assert_eq(dice.samples[0][0], 1.0)
   assert_eq(dice.samples[1][0], 1.0)

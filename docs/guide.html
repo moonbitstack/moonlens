@@ -281,7 +281,7 @@ println(pixels.length())</pre>
             <p data-en="schema_ddl emits CREATE TABLE statements for the four tables (lens_spans, lens_runs, lens_metrics, lens_evals) through moonorm/schema. Pass the dialect of the moondb driver you target; DbLensStore::init_schema executes the statements through that driver." data-zh="schema_ddl 通过 moonorm/schema 为四张表（lens_spans、lens_runs、lens_metrics、lens_evals）生成 CREATE TABLE 语句。传入目标 moondb 驱动的方言；DbLensStore::init_schema 会经该驱动执行语句。">schema_ddl emits <code>CREATE TABLE</code> statements for the four tables (<code>lens_spans</code>, <code>lens_runs</code>, <code>lens_metrics</code>, <code>lens_evals</code>) through moonorm/schema. Pass the dialect of the moondb driver you target; <code>DbLensStore::init_schema</code> executes the statements through that driver.</p>
             <figure class="snippet">
               <div class="snippet-label"><span>MOONBIT · data-lang="mbt"</span><span>SQLite dialect</span></div>
-              <pre data-lang="mbt">let ddls = @moonlens.schema_ddl(@query.Dialect::Sqlite)
+              <pre data-lang="mbt">let ddls = @moonlens.schema_ddl(@moondb.sqlite_spec)
 println(ddls.length())
 for stmt in ddls {
   println(stmt)
