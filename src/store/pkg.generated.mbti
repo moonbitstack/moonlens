@@ -4,8 +4,7 @@ package "moonbitstack/moonlens/store"
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
-  "moonbitstack/moondb",
-  "moonbitstack/moonorm/query",
+  "moonbitstack/moondb/spec",
 }
 
 // Values
@@ -13,7 +12,7 @@ pub fn build_waterfall(ArrayView[SpanRecord]) -> (Array[WaterfallRow], Int32)
 
 pub fn latency_percentiles(ArrayView[WaterfallRow]) -> (Double, Double, Double)
 
-pub fn schema_ddl(@query.Dialect) -> Array[String]
+pub fn schema_ddl(@spec.DialectSpec) -> Array[String]
 
 pub fn summarize_run(String, String, ArrayView[MetricPoint], alpha? : Double) -> RunSummary raise Refused
 
@@ -29,11 +28,27 @@ pub(all) suberror Refused {
 pub impl Show for Refused
 
 // Types and methods
-pub struct DbLensStore {
-  driver : &@moondb.Driver
+pub struct AsyncDbLensStore {
+  driver : &@spec.AsyncDriver
+  dialect : @spec.DialectSpec
 }
-pub fn DbLensStore::init_schema(Self, @query.Dialect) -> Unit raise Refused
-pub fn DbLensStore::new(&@moondb.Driver) -> Self
+pub async fn AsyncDbLensStore::get_run_metrics(Self, String, String) -> Array[MetricPoint] raise Refused
+pub async fn AsyncDbLensStore::get_trace_spans(Self, String) -> Array[SpanRecord] raise Refused
+pub async fn AsyncDbLensStore::init_schema(Self, dialect? : @spec.DialectSpec) -> Unit raise Refused
+pub async fn AsyncDbLensStore::list_eval_rows(Self) -> Array[EvalComparisonRow] raise Refused
+pub fn AsyncDbLensStore::new(&@spec.AsyncDriver, dialect? : @spec.DialectSpec) -> Self
+pub async fn AsyncDbLensStore::put_eval_row(Self, EvalComparisonRow) -> Unit raise Refused
+pub async fn AsyncDbLensStore::put_metric(Self, MetricPoint) -> Unit raise Refused
+pub async fn AsyncDbLensStore::put_run(Self, ExperimentRun) -> Unit raise Refused
+pub async fn AsyncDbLensStore::put_span(Self, SpanRecord) -> Unit raise Refused
+
+pub struct DbLensStore {
+  driver : &@spec.Driver
+  dialect : @spec.DialectSpec
+}
+pub fn DbLensStore::init_schema(Self, dialect? : @spec.DialectSpec) -> Unit raise Refused
+pub fn DbLensStore::new(&@spec.Driver, dialect? : @spec.DialectSpec) -> Self
+pub impl LensStore for DbLensStore
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct EvalComparisonRow {
@@ -58,11 +73,15 @@ pub struct MemLensStore {
   runs : Map[String, ExperimentRun]
   metrics : Array[MetricPoint]
   evals : Array[EvalComparisonRow]
+  trace_order : Array[String]
+  max_traces : Int32
 }
+pub fn MemLensStore::evict_oldest_trace(Self) -> String?
 pub fn MemLensStore::get_run_metrics(Self, String, String) -> Array[MetricPoint] raise Refused
 pub fn MemLensStore::get_trace_spans(Self, String) -> Array[SpanRecord] raise Refused
-pub fn MemLensStore::new() -> Self
+pub fn MemLensStore::new(max_traces? : Int32) -> Self
 pub fn MemLensStore::put_span(Self, SpanRecord) -> Unit raise Refused
+pub fn MemLensStore::trace_count(Self) -> Int32
 pub impl LensStore for MemLensStore
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)

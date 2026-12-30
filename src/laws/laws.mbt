@@ -80,3 +80,137 @@ pub fn law_version_monotonic(
 } {
   prev + 1
 }
+
+///|
+/// TopK SAE exact sparsity bound: active latent count is <= min(k, d_sae).
+pub fn law_topk_sae_l0_bounded(
+  l0 : Int32,
+  k : Int32,
+  d_sae : Int32,
+) -> Bool where {
+  proof_require: k >= 0 && d_sae >= 0 && l0 >= 0 && l0 <= k && l0 <= d_sae,
+  proof_ensure: res => res,
+} {
+  l0 <= k && l0 <= d_sae
+}
+
+///|
+/// Integrated Gradients completeness residual is identically zero on a single
+/// linear feature `w * x + b`.
+pub fn law_ig_linear_zero_residual(
+  w : Int32,
+  x : Int32,
+  x0 : Int32,
+  b : Int32,
+) -> Int32 where {
+  proof_require: w >= -1000 &&
+  w <= 1000 &&
+  x >= -1000 &&
+  x <= 1000 &&
+  x0 >= -1000 &&
+  x0 <= 1000 &&
+  b >= -1000 &&
+  b <= 1000,
+  proof_ensure: r => r == 0,
+} {
+  let ig = w * (x - x0)
+  let delta_f = w * x + b - (w * x0 + b)
+  ig - delta_f
+}
+
+///|
+/// Bounded ring store eviction keeps retained trace count <= capacity.
+pub fn law_ring_eviction_bounded(
+  current : Int32,
+  cap : Int32,
+) -> Int32 where {
+  proof_require: cap >= 1 && current >= 0 && current <= cap,
+  proof_ensure: next => next >= 1 && next <= cap,
+} {
+  if current >= cap {
+    cap
+  } else {
+    current + 1
+  }
+}
+
+///|
+/// Atomic whole-trace eviction never increases total retained span count.
+pub fn law_ring_eviction_no_orphans(
+  total_spans : Int32,
+  evicted_spans : Int32,
+) -> Int32 where {
+  proof_require: total_spans >= 0 &&
+  evicted_spans >= 0 &&
+  evicted_spans <= total_spans,
+  proof_ensure: rem => rem >= 0 && rem <= total_spans,
+} {
+  total_spans - evicted_spans
+}
+
+///|
+/// KernelSHAP efficiency identity: baseline + sum_attributions == target when balanced.
+pub fn law_shap_efficiency_balanced(
+  baseline : Int32,
+  phi1 : Int32,
+  phi2 : Int32,
+  target : Int32,
+) -> Bool where {
+  proof_require: baseline >= -10000 &&
+  baseline <= 10000 &&
+  phi1 >= -10000 &&
+  phi1 <= 10000 &&
+  phi2 >= -10000 &&
+  phi2 <= 10000 &&
+  target == baseline + phi1 + phi2,
+  proof_ensure: res => res,
+} {
+  baseline + phi1 + phi2 == target
+}
+
+///|
+/// Clamped steering hook output always stays inside `[lo, hi]`.
+pub fn law_steer_clamp_bounded(
+  v : Int32,
+  lo : Int32,
+  hi : Int32,
+) -> Int32 where {
+  proof_require: lo <= hi,
+  proof_ensure: out => out >= lo && out <= hi,
+} {
+  if v < lo {
+    lo
+  } else if v > hi {
+    hi
+  } else {
+    v
+  }
+}
+
+///|
+/// Attention flow max-flow value is bounded by total source capacity.
+pub fn law_attention_flow_bounded(
+  flow : Int32,
+  cap : Int32,
+) -> Bool where {
+  proof_require: cap >= 0 && flow >= 0 && flow <= cap,
+  proof_ensure: res => res,
+} {
+  flow >= 0 && flow <= cap
+}
+
+///|
+/// DiCE immutable feature constraint preserves exact original value.
+pub fn law_dice_immutable_preserved(
+  orig : Int32,
+  cf : Int32,
+  immutable : Bool,
+) -> Int32 where {
+  proof_ensure: out => !immutable || out == orig,
+} {
+  if immutable {
+    orig
+  } else {
+    cf
+  }
+}

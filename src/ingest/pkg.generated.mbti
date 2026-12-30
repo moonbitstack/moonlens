@@ -4,21 +4,20 @@ package "moonbitstack/moonlens/ingest"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonapi",
-  "moonbitstack/moonasgi/spec",
-  "moonbitstack/mooneval",
+  "moonbitstack/moonknob",
   "moonbitstack/moonlens/store",
 }
 
 // Values
 pub fn build_api(&@store.LensStore) -> @moonapi.App
 
-pub fn ingest_eval_report(&@store.LensStore, String, @mooneval.Report) -> Int32 raise Refused
+pub fn ingest_eval_report(&@store.LensStore, String, @moonbitstack/mooneval/spec.Report) -> Int32 raise Refused
 
 pub fn ingest_otlp_traces(&@store.LensStore, String) -> Int32 raise Refused
 
 pub fn ingest_training_jsonl(&@store.LensStore, String) -> Int32 raise Refused
 
-pub fn to_asgi(&@store.LensStore) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
+pub fn to_asgi(&@store.LensStore) -> async (@moonbitstack/moonasgi/spec.Scope, async () -> @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -> Unit) -> Unit
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -29,6 +28,26 @@ pub(all) suberror Refused {
 pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct LensConfig {
+  max_traces : Int32
+  batch_size : Int32
+  sample_rate : Double
+  retention_hours : Int32
+  ig_steps : Int32
+  sae_k : Int32
+}
+pub fn LensConfig::default() -> Self
+pub fn LensConfig::merge(Self, Self, wins? : @moonknob.Wins) -> Self
+
+pub struct SpanBatch {
+  capacity : Int32
+  spans : Array[@store.SpanRecord]
+}
+pub fn SpanBatch::flush(Self, &@store.LensStore) -> Int32 raise Refused
+pub fn SpanBatch::len(Self) -> Int32
+pub fn SpanBatch::new(capacity? : Int32) -> Self
+pub fn SpanBatch::push(Self, &@store.LensStore, @store.SpanRecord) -> Int32 raise Refused
 
 // Type aliases
 

@@ -1,0 +1,73 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonlens/sae"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn apply_steering_chain(ArrayView[SteeringHook], ArrayView[Double]) -> Array[Double]
+
+pub fn encode_nd(SaeDict, @moonvec.NDArray) -> Array[Double] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  ShapeMismatch(String)
+  InvalidParam(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+pub struct FeatureDict {
+  entries : Map[Int32, Array[(String, Double)]]
+}
+pub fn FeatureDict::new() -> Self
+pub fn FeatureDict::record(Self, Int32, String, Double, top_k? : Int32) -> Unit
+pub fn FeatureDict::top_examples(Self, Int32) -> Array[(String, Double)]
+
+pub struct SaeDict {
+  d_in : Int32
+  d_sae : Int32
+  kind : SaeKind
+  w_enc : Array[Array[Double]]
+  b_enc : Array[Double]
+  w_dec : Array[Array[Double]]
+  b_dec : Array[Double]
+}
+pub fn SaeDict::decode(Self, ArrayView[Double]) -> Array[Double] raise Refused
+pub fn SaeDict::encode(Self, ArrayView[Double]) -> Array[Double] raise Refused
+pub fn SaeDict::forward(Self, ArrayView[Double]) -> (Array[Double], Array[Double]) raise Refused
+pub fn SaeDict::metrics(Self, Array[Array[Double]]) -> SaeMetrics raise Refused
+pub fn SaeDict::new(Array[Array[Double]], Array[Double], Array[Array[Double]], Array[Double], SaeKind) -> Self raise Refused
+pub fn SaeDict::normalize_decoder(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SaeKind {
+  TopK(Int32)
+  JumpRelu(Double)
+  Relu(Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SaeMetrics {
+  l0 : Double
+  recon_mse : Double
+  fve : Double
+  dead_features : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SteeringHook {
+  feature_idx : Int32
+  scale : Double
+  clamp_val : Double?
+}
+pub fn SteeringHook::apply(Self, ArrayView[Double]) -> Array[Double]
+pub fn SteeringHook::clamp_feature(Int32, Double) -> Self
+pub fn SteeringHook::scale_feature(Int32, Double) -> Self
+
+// Type aliases
+
+// Traits

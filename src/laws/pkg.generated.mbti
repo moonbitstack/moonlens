@@ -2,15 +2,31 @@
 package "moonbitstack/moonlens/laws"
 
 // Values
+pub fn law_attention_flow_bounded(Int32, Int32) -> Bool
+
+pub fn law_dice_immutable_preserved(Int32, Int32, Bool) -> Int32
+
 pub fn law_eval_delta_antisymmetric(Int32, Int32) -> Int32
+
+pub fn law_ig_linear_zero_residual(Int32, Int32, Int32, Int32) -> Int32
 
 pub fn law_metric_step_monotonic(Int32, Int32) -> Bool
 
 pub fn law_percentiles_ordered(Int32, Int32, Int32) -> Bool
 
+pub fn law_ring_eviction_bounded(Int32, Int32) -> Int32
+
+pub fn law_ring_eviction_no_orphans(Int32, Int32) -> Int32
+
+pub fn law_shap_efficiency_balanced(Int32, Int32, Int32, Int32) -> Bool
+
 pub fn law_span_duration_nonneg(Int64, Int64) -> Int64
 
+pub fn law_steer_clamp_bounded(Int32, Int32, Int32) -> Int32
+
 pub fn law_token_sum_nonneg(Int32, Int32) -> Int32
+
+pub fn law_topk_sae_l0_bounded(Int32, Int32, Int32) -> Bool
 
 pub fn law_version_monotonic(Int32) -> Int32
 

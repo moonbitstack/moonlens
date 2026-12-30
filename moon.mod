@@ -1,6 +1,6 @@
 name = "moonbitstack/moonlens"
 
-version = "0.2.2"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -27,30 +27,54 @@ keywords = [
   "charts",
   "svg",
   "agent",
-  "moontel",
-  "moonplot",
-  "moonegui",
+  "interpretability",
+  "explainability",
+  "xai",
+  "shap",
+  "kernelshap",
+  "treeshap",
+  "lime",
+  "integrated-gradients",
+  "gradcam",
+  "attention-rollout",
+  "transformer-lens",
+  "activation-patching",
+  "logit-lens",
+  "tuned-lens",
+  "sae",
+  "sparse-autoencoder",
+  "steering",
+  "tcav",
+  "dice",
+  "counterfactual",
+  "data-shapley",
+  "tracin",
+  "drift",
 ]
 
-description = "Self-hosted OTLP observability and experiment comparison platform for MoonBit: unifies agent traces, mooneval regressions, and moondl training curves."
+description = "Self-hosted OTLP observability, experiment comparison, and mechanistic interpretability platform for MoonBit: unifies traces, evals, training curves, attribution, SAE, and counterfactuals."
 
 import {
-  "moonbitstack/moonapi@0.25.1",
-  "moonbitstack/moonasgi@0.15.4",
-  "moonbitstack/moondb@0.5.3",
-  "moonbitstack/moonorm@0.16.1",
-  "moonbitstack/moontel@0.5.1",
-  "moonbitstack/mooneval@0.2.2",
-  "moonbitstack/moonplot@0.2.6",
-  "moonbitstack/moonegui@0.6.3",
-  "moonbitstack/moonpane@0.5.3",
-  "moonbitstack/moonapp@0.4.3",
-  "moonbitstack/moongfx@0.3.3",
-  "moonbitstack/moonsurf@0.2.3",
-  "moonbitstack/moonjson@0.7.0",
-  "moonbitstack/moondata@0.3.4",
-  "moonbitstack/moonml@0.3.2",
-  "moonbitstack/moonstat@0.2.4",
+  "moonbitstack/moonapi@0.26.0",
+  "moonbitstack/moonasgi@0.16.0",
+  "moonbitstack/moondb@0.6.0",
+  "moonbitstack/moonorm@0.17.0",
+  "moonbitstack/moontel@0.6.0",
+  "moonbitstack/mooneval@0.3.0",
+  "moonbitstack/moonplot@0.3.0",
+  "moonbitstack/moonegui@0.7.0",
+  "moonbitstack/moonpane@0.6.0",
+  "moonbitstack/moonapp@0.5.0",
+  "moonbitstack/moongfx@0.4.0",
+  "moonbitstack/moonsurf@0.3.0",
+  "moonbitstack/moonjson@0.8.0",
+  "moonbitstack/moondata@0.4.0",
+  "moonbitstack/moonml@0.4.0",
+  "moonbitstack/moonstat@0.3.0",
+  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moongraph@0.5.0",
+  "moonbitstack/moonopt@0.3.0",
+  "moonbitstack/moonvec@0.3.0",
 }
 
 source = "src"

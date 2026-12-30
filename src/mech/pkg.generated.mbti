@@ -1,0 +1,86 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonlens/mech"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn ablate_head(Array[Array[Double]], Int32, ArrayView[Double]) -> Array[Array[Double]] raise Refused
+
+pub fn activation_patch(Double, Double, ArrayView[Int32], ArrayView[Int32], (Int32, Int32) -> Double raise Refused) -> Array[PatchResult] raise Refused
+
+pub fn logit_lens(Array[@moonvec.NDArray], @moonvec.NDArray, tuned? : TunedLens, top_k? : Int32) -> Array[LogitLensStep] raise Refused
+
+pub fn patch_recovery(Double, Double, Double) -> Double
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  MissingHook(String)
+  ShapeMismatch(String)
+  InvalidParam(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+pub struct ActivationCache {
+  entries : Map[String, @moonvec.NDArray]
+}
+#alias("_[_]")
+pub fn ActivationCache::at(Self, String) -> @moonvec.NDArray
+pub fn ActivationCache::contains(Self, String) -> Bool
+pub fn ActivationCache::get(Self, String) -> @moonvec.NDArray?
+pub fn ActivationCache::keys(Self) -> Array[String]
+pub fn ActivationCache::len(Self) -> Int32
+pub fn ActivationCache::new() -> Self
+pub fn ActivationCache::record(Self, HookPoint, @moonvec.NDArray) -> Unit
+pub fn ActivationCache::record_filtered(Self, HookPoint, @moonvec.NDArray, &HookFilter) -> Bool
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum HookPoint {
+  ResidPre(Int32)
+  ResidPost(Int32)
+  AttnOut(Int32)
+  MlpOut(Int32)
+  Custom(String)
+}
+pub fn HookPoint::key(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LensToken {
+  token_id : Int32
+  prob : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LogitLensStep {
+  layer : Int32
+  top_k : Array[LensToken]
+  entropy : Double
+  kl_to_final : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PatchResult {
+  layer : Int32
+  pos : Int32
+  patched_score : Double
+  recovery : Double
+}
+
+pub struct TunedLens {
+  weights : Array[@moonvec.NDArray]
+  biases : Array[@moonvec.NDArray]
+}
+pub fn TunedLens::apply(Self, Int32, @moonvec.NDArray) -> @moonvec.NDArray raise Refused
+pub fn TunedLens::identity(Int32, Int32) -> Self raise Refused
+pub fn TunedLens::new(Array[@moonvec.NDArray], Array[@moonvec.NDArray]) -> Self raise Refused
+
+// Type aliases
+
+// Traits
+pub(open) trait HookFilter {
+  fn keep(Self, HookPoint) -> Bool
+}

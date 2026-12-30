@@ -1,0 +1,77 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonlens/attr"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonml/gbdt",
+  "moonbitstack/moonml/spec",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn attention_flow(Array[Array[Array[Double]]], Int32, Int32) -> Double raise Refused
+
+pub fn attention_rollout(Array[Array[Array[Double]]]) -> Array[Array[Double]] raise Refused
+
+pub fn deep_lift(&DiffProbe, @moonvec.NDArray, @moonvec.NDArray) -> AttrResult raise Refused
+
+pub fn eigen_cam(@moonvec.NDArray) -> Array[Double] raise Refused
+
+pub fn grad_cam(Array[Array[Double]], Array[Array[Double]], Int32, Int32) -> Array[Double] raise Refused
+
+pub fn integrated_gradients(&DiffProbe, @moonvec.NDArray, @moonvec.NDArray, n_steps? : Int32) -> AttrResult raise Refused
+
+pub fn kernel_shap(&ModelProbe, @moonvec.NDArray, @moonvec.NDArray, n_samples? : Int32, seed? : UInt64) -> AttrResult raise Refused
+
+pub fn lime_explain(&ModelProbe, @moonvec.NDArray, n_samples? : Int32, sigma? : Double, seed? : UInt64) -> AttrResult raise Refused
+
+pub fn smooth_grad(&DiffProbe, @moonvec.NDArray, n_samples? : Int32, sigma? : Double, seed? : UInt64) -> Array[Double] raise Refused
+
+pub fn tree_shap_explain(@gbdt.GBDT, @moonvec.NDArray, feature_names? : Array[String]) -> @spec.ShapExplanation raise Refused
+
+pub fn var_grad(&DiffProbe, @moonvec.NDArray, n_samples? : Int32, sigma? : Double, seed? : UInt64) -> Array[Double] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  ShapeMismatch(String)
+  InvalidParam(String)
+  Numerical(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AttrResult {
+  attributions : Array[Double]
+  baseline_score : Double
+  target_score : Double
+  completeness_delta : Double
+}
+
+pub struct ClosureDiffProbe {
+  dim : Int32
+  eval : (@moonvec.NDArray) -> (Double, Array[Double]) raise Refused
+}
+pub fn ClosureDiffProbe::new(Int32, (@moonvec.NDArray) -> (Double, Array[Double]) raise Refused) -> Self
+pub impl DiffProbe for ClosureDiffProbe
+
+pub struct ClosureProbe {
+  dim : Int32
+  eval : (@moonvec.NDArray) -> Array[Double] raise Refused
+}
+pub fn ClosureProbe::new(Int32, (@moonvec.NDArray) -> Array[Double] raise Refused) -> Self
+pub impl ModelProbe for ClosureProbe
+
+// Type aliases
+
+// Traits
+pub(open) trait DiffProbe {
+  fn n_features(Self) -> Int32
+  fn predict_with_grad(Self, @moonvec.NDArray) -> (Double, Array[Double]) raise Refused
+}
+
+pub(open) trait ModelProbe {
+  fn n_features(Self) -> Int32
+  fn predict(Self, @moonvec.NDArray) -> Array[Double] raise Refused
+}

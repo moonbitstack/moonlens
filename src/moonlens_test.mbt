@@ -90,7 +90,7 @@ test "otlp round-trip from moontel, mooneval ingest, moonorm ddl and moongfx ras
   assert_eq(ingested, 1)
   assert_eq(store.spans[0].name, "root.span")
   assert_eq(store.spans[0].tokens, 42)
-  let ddls = @moonlens.schema_ddl(@orm_query.Dialect::Sqlite)
+  let ddls = @moonlens.schema_ddl(@moondb.sqlite_spec)
   assert_eq(ddls.length(), 4)
   assert_true(ddls[0].contains("lens_spans"))
   let c = @mooneval.Case::new(

@@ -227,6 +227,18 @@ fn op_json(op : @pane_surf.CanvasOp) -> @json.Json {
           ("color", @json.Json::string(color)),
         ]),
       )
+    @pane_surf.CanvasOp::DrawPreedit(x~, y~, w~, h~, text~, color~) =>
+      @json.Json::object(
+        Map([
+          ("op", @json.Json::string("draw_preedit")),
+          ("x", @json.Json::number(x)),
+          ("y", @json.Json::number(y)),
+          ("w", @json.Json::number(w)),
+          ("h", @json.Json::number(h)),
+          ("text", @json.Json::string(text)),
+          ("color", @json.Json::string(color)),
+        ]),
+      )
   }
 }
 

@@ -4,63 +4,181 @@ package "moonbitstack/moonlens"
 import {
   "moonbitstack/moonapi",
   "moonbitstack/moonegui/surf",
-  "moonbitstack/mooneval",
+  "moonbitstack/moonlens/attr",
+  "moonbitstack/moonlens/explain",
   "moonbitstack/moonlens/ingest",
+  "moonbitstack/moonlens/mech",
+  "moonbitstack/moonlens/sae",
   "moonbitstack/moonlens/store",
   "moonbitstack/moonlens/ui",
-  "moonbitstack/moonorm/query",
+  "moonbitstack/moonml/gbdt",
+  "moonbitstack/moonvec",
 }
 
 // Values
+pub fn ablate_head(Array[Array[Double]], Int32, ArrayView[Double]) -> Array[Array[Double]] raise @mech.Refused
+
+pub fn activation_patch(Double, Double, ArrayView[Int32], ArrayView[Int32], (Int32, Int32) -> Double raise @mech.Refused) -> Array[@mech.PatchResult] raise @mech.Refused
+
+pub fn apply_steering_chain(ArrayView[@sae.SteeringHook], ArrayView[Double]) -> Array[Double]
+
+pub fn attention_flow(Array[Array[Array[Double]]], Int32, Int32) -> Double raise @attr.Refused
+
+pub fn attention_rollout(Array[Array[Array[Double]]]) -> Array[Array[Double]] raise @attr.Refused
+
 pub fn build_api(&@store.LensStore) -> @moonapi.App
 
 pub fn build_dashboard_app(&@store.LensStore, tab? : @ui.LensTab, trace_id? : String, run_id? : String, metric? : String) -> @surf.EguiApp
 
 pub fn build_waterfall(ArrayView[@store.SpanRecord]) -> (Array[@store.WaterfallRow], Int32)
 
-pub fn ingest_eval_report(&@store.LensStore, String, @mooneval.Report) -> Int32 raise @ingest.Refused
+pub fn deep_lift(&@attr.DiffProbe, @moonvec.NDArray, @moonvec.NDArray) -> @attr.AttrResult raise @attr.Refused
+
+pub fn dpp_diversity(Array[Array[Double]], sigma? : Double) -> Double
+
+pub fn drift_psi(ArrayView[Double], ArrayView[Double]) -> Double
+
+pub fn eigen_cam(@moonvec.NDArray) -> Array[Double] raise @attr.Refused
+
+pub fn encode_nd(@sae.SaeDict, @moonvec.NDArray) -> Array[Double] raise @sae.Refused
+
+pub fn fit_concept_vector(Array[Array[Double]], Array[Array[Double]], String, Int32) -> @explain.ConceptVector raise @explain.Refused
+
+pub fn generate_dice(ArrayView[Double], ArrayView[Double], Double, @explain.DiceConfig) -> @explain.DiceResult raise @explain.Refused
+
+pub fn grad_cam(Array[Array[Double]], Array[Array[Double]], Int32, Int32) -> Array[Double] raise @attr.Refused
+
+pub fn ingest_eval_report(&@store.LensStore, String, @moonbitstack/mooneval/spec.Report) -> Int32 raise @ingest.Refused
 
 pub fn ingest_otlp_traces(&@store.LensStore, String) -> Int32 raise @ingest.Refused
 
 pub fn ingest_training_jsonl(&@store.LensStore, String) -> Int32 raise @ingest.Refused
 
+pub fn integrated_gradients(&@attr.DiffProbe, @moonvec.NDArray, @moonvec.NDArray, n_steps? : Int32) -> @attr.AttrResult raise @attr.Refused
+
+pub fn jensen_shannon(ArrayView[Double], ArrayView[Double]) -> Double
+
+pub fn kernel_shap(&@attr.ModelProbe, @moonvec.NDArray, @moonvec.NDArray, n_samples? : Int32, seed? : UInt64) -> @attr.AttrResult raise @attr.Refused
+
+pub fn knn_shapley(Array[Array[Double]], ArrayView[Int32], Array[Array[Double]], ArrayView[Int32], k? : Int32) -> Array[Double] raise @explain.Refused
+
+pub fn latency_percentiles(ArrayView[@store.WaterfallRow]) -> (Double, Double, Double)
+
+pub fn lime_explain(&@attr.ModelProbe, @moonvec.NDArray, n_samples? : Int32, sigma? : Double, seed? : UInt64) -> @attr.AttrResult raise @attr.Refused
+
+pub fn logit_lens(Array[@moonvec.NDArray], @moonvec.NDArray, tuned? : @mech.TunedLens, top_k? : Int32) -> Array[@mech.LogitLensStep] raise @mech.Refused
+
+pub fn patch_recovery(Double, Double, Double) -> Double
+
 pub fn rasterize_dashboard(@surf.EguiApp, width? : Int32, height? : Int32) -> (@moonbitstack/moonsurf/spec.Frame, Array[Byte]) raise
+
+pub fn render_drift_svg(ArrayView[String], ArrayView[Double], ArrayView[Double], width? : Double, height? : Double) -> String
 
 pub fn render_eval_regression_svg(ArrayView[@store.EvalComparisonRow], width? : Double, height? : Double) -> String
 
+pub fn render_logit_lens_svg(ArrayView[Int32], ArrayView[Double], title? : String, width? : Double, height? : Double) -> String
+
 pub fn render_loss_curve_svg(&@store.LensStore, ArrayView[String], String, width? : Double, height? : Double) -> String raise @store.Refused
+
+pub fn render_parallel_coords_svg(ArrayView[String], ArrayView[(String, Array[Double])], width? : Double, height? : Double) -> String
+
+pub fn render_patch_curve_svg(ArrayView[Int32], ArrayView[Double], title? : String, width? : Double, height? : Double) -> String
 
 pub fn render_span_waterfall_svg(ArrayView[@store.WaterfallRow], width? : Double, height? : Double) -> String
 
-pub fn schema_ddl(@query.Dialect) -> Array[String]
+pub fn render_token_attr_svg(ArrayView[String], ArrayView[Double], title? : String, width? : Double, height? : Double) -> String
+
+pub fn schema_ddl(@moonbitstack/moondb/spec.DialectSpec) -> Array[String]
+
+pub fn smooth_grad(&@attr.DiffProbe, @moonvec.NDArray, n_samples? : Int32, sigma? : Double, seed? : UInt64) -> Array[Double] raise @attr.Refused
 
 pub fn summarize_run(String, String, ArrayView[@store.MetricPoint], alpha? : Double) -> @store.RunSummary raise @store.Refused
 
+pub fn tcav_score(@explain.ConceptVector, Array[Array[Double]]) -> Double raise @explain.Refused
+
+pub fn tcav_significance(String, ArrayView[Double], ArrayView[Double], alpha? : Double) -> @explain.TcavReport raise @explain.Refused
+
 pub fn to_asgi(&@store.LensStore) -> async (@moonbitstack/moonasgi/spec.Scope, async () -> @moonbitstack/moonasgi/spec.Event, async (@moonbitstack/moonasgi/spec.Event) -> Unit) -> Unit
+
+pub fn trace_token_totals(ArrayView[@store.SpanRecord]) -> Map[String, Int32]
+
+pub fn tracin_influence(Array[Array[Double]], Array[Array[Array[Double]]], ArrayView[Double]) -> Array[Double] raise @explain.Refused
+
+pub fn tree_shap_explain(@gbdt.GBDT, @moonvec.NDArray, feature_names? : Array[String]) -> @moonbitstack/moonml/spec.ShapExplanation raise @attr.Refused
+
+pub fn var_grad(&@attr.DiffProbe, @moonvec.NDArray, n_samples? : Int32, sigma? : Double, seed? : UInt64) -> Array[Double] raise @attr.Refused
 
 // Errors
 
 // Types and methods
 
 // Type aliases
+pub using @mech {type ActivationCache}
+
+pub using @store {type AsyncDbLensStore}
+
+pub using @attr {type AttrResult}
+
+pub using @attr {type ClosureDiffProbe}
+
+pub using @attr {type ClosureProbe}
+
+pub using @explain {type ConceptVector}
+
 pub using @store {type DbLensStore}
+
+pub using @explain {type DiceConfig}
+
+pub using @explain {type DiceResult}
 
 pub using @store {type EvalComparisonRow}
 
 pub using @store {type ExperimentRun}
 
+pub using @sae {type FeatureDict}
+
+pub using @mech {type HookPoint}
+
+pub using @ingest {type LensConfig}
+
 pub using @ui {type LensTab}
+
+pub using @mech {type LensToken}
+
+pub using @mech {type LogitLensStep}
 
 pub using @store {type MemLensStore}
 
 pub using @store {type MetricPoint}
 
+pub using @mech {type PatchResult}
+
 pub using @store {type RunSummary}
+
+pub using @sae {type SaeDict}
+
+pub using @sae {type SaeKind}
+
+pub using @sae {type SaeMetrics}
+
+pub using @ingest {type SpanBatch}
 
 pub using @store {type SpanRecord}
 
+pub using @sae {type SteeringHook}
+
+pub using @explain {type TcavReport}
+
+pub using @mech {type TunedLens}
+
 pub using @store {type WaterfallRow}
 
+pub using @attr {trait DiffProbe}
+
+pub using @mech {trait HookFilter}
+
 pub using @store {trait LensStore}
+
+pub using @attr {trait ModelProbe}
 
 // Traits

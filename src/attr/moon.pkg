@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/math",
+  "moonbitstack/moongraph",
+  "moonbitstack/moongraph/flow",
+  "moonbitstack/moonml/gbdt",
+  "moonbitstack/moonml/spec" @ml_spec,
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/linalg",
+}

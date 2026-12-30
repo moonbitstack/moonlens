@@ -1,4 +1,5 @@
 ///|
+/// Errors raised during OTLP, JSONL, or evaluation report ingestion.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
   Malformed(String)
@@ -10,6 +11,55 @@ pub impl Show for Refused with fn output(self, logger) {
   match self {
     Malformed(m) => logger.write_string("Refused::Malformed(\{m})")
     StoreErr(m) => logger.write_string("Refused::StoreErr(\{m})")
+  }
+}
+
+///|
+/// Layered runtime configuration for moonlens powered by `@moonknob.Merge`.
+/// Supports `Preset < Config < Flat` precedence across ingest, storage, and
+/// interpretability defaults.
+#derive(Eq, @debug.Debug)
+pub(all) struct LensConfig {
+  max_traces : Int32
+  batch_size : Int32
+  sample_rate : Double
+  retention_hours : Int32
+  ig_steps : Int32
+  sae_k : Int32
+}
+
+///|
+/// Default production-safe configuration preset.
+pub fn LensConfig::default() -> LensConfig {
+  {
+    max_traces: 10000,
+    batch_size: 256,
+    sample_rate: 1.0,
+    retention_hours: 168,
+    ig_steps: 32,
+    sae_k: 16,
+  }
+}
+
+///|
+/// Merge a base configuration with an override configuration using `@moonknob.Merge`.
+pub fn LensConfig::merge(
+  base : LensConfig,
+  over : LensConfig,
+  wins~ : @moonknob.Wins = @moonknob.Wins::Extra,
+) -> LensConfig {
+  let m = @moonknob.Merge::new(wins)
+  {
+    max_traces: m.pick("max_traces", base.max_traces, Some(over.max_traces)),
+    batch_size: m.pick("batch_size", base.batch_size, Some(over.batch_size)),
+    sample_rate: m.pick("sample_rate", base.sample_rate, Some(over.sample_rate)),
+    retention_hours: m.pick(
+      "retention_hours",
+      base.retention_hours,
+      Some(over.retention_hours),
+    ),
+    ig_steps: m.pick("ig_steps", base.ig_steps, Some(over.ig_steps)),
+    sae_k: m.pick("sae_k", base.sae_k, Some(over.sae_k)),
   }
 }
 
@@ -84,7 +134,7 @@ pub fn ingest_otlp_traces(
   store : &@store.LensStore,
   json_str_in : String,
 ) -> Int32 raise Refused {
-  let root = @moonjson.loads(json_str_in, @moonjson.strict) catch {
+  let root = @moonjson.loads(json_str_in, flavor=@moonjson.strict) catch {
     _ => raise Refused::Malformed("invalid OTLP JSON")
   }
   guard root is Object(rm) else {
@@ -155,7 +205,7 @@ pub fn ingest_training_jsonl(
     if line == "" {
       continue
     }
-    let obj = @moonjson.loads(line, @moonjson.strict) catch {
+    let obj = @moonjson.loads(line, flavor=@moonjson.strict) catch {
       _ => raise Refused::Malformed("invalid JSONL line")
     }
     guard obj is Object(m) else {
@@ -203,67 +253,4 @@ pub fn ingest_eval_report(
     count = count + 1
   }
   count
-}
-
-///|
-/// Mount self-hosted OTLP ingest & query endpoints on moonapi/moonasgi.
-pub fn build_api(store : &@store.LensStore) -> @moonapi.App {
-  let app = @moonapi.App::new()
-  app.post("/v1/traces", fn(ctx) {
-    let n = ingest_otlp_traces(store, ctx.request.body.to_unchecked_string()) catch {
-      e => return @moonapi.text(400, Show::to_string(e))
-    }
-    @moonapi.json(
-      200,
-      @json.Json::object(
-        Map([("ingested_spans", @json.Json::number(n.to_double()))]),
-      ),
-    )
-  })
-  app.post("/v1/experiments/jsonl", fn(ctx) {
-    let n = ingest_training_jsonl(store, ctx.request.body.to_unchecked_string()) catch {
-      e => return @moonapi.text(400, Show::to_string(e))
-    }
-    @moonapi.json(
-      200,
-      @json.Json::object(
-        Map([("ingested_points", @json.Json::number(n.to_double()))]),
-      ),
-    )
-  })
-  app.get("/api/traces/{trace_id}/waterfall", fn(ctx) {
-    let tid = ctx.params.get("trace_id").unwrap_or("")
-    let spans = store.get_trace_spans(tid) catch {
-      e => return @moonapi.text(500, Show::to_string(e))
-    }
-    let (rows, tokens) = @store.build_waterfall(spans[:])
-    @moonapi.json(
-      200,
-      @json.Json::object(
-        Map([
-          ("trace_id", @json.Json::string(tid)),
-          ("total_tokens", @json.Json::number(tokens.to_double())),
-          ("waterfall", @json.ToJson::to_json(rows)),
-        ]),
-      ),
-    )
-  })
-  app.get("/api/compare", fn(_ctx) {
-    let rows = store.list_eval_rows() catch {
-      e => return @moonapi.text(500, Show::to_string(e))
-    }
-    @moonapi.json(200, @json.ToJson::to_json(rows))
-  })
-  app
-}
-
-///|
-pub fn to_asgi(
-  store : &@store.LensStore,
-) -> async (
-  @asgi_spec.Scope,
-  async () -> @asgi_spec.Event,
-  async (@asgi_spec.Event) -> Unit,
-) -> Unit {
-  build_api(store).to_asgi()
 }

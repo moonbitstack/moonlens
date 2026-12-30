@@ -207,7 +207,7 @@ test "svg renderers, schema ddl and api routes are exposed" {
   assert_true(wf_svg.contains("<svg"))
   assert_true(loss_svg.contains("<svg"))
   assert_true(loss_svg.contains("Experiment Curve: loss"))
-  let ddls = @moonlens.schema_ddl(@orm_query.Dialect::Sqlite)
+  let ddls = @moonlens.schema_ddl(@moondb.sqlite_spec)
   assert_eq(ddls.length(), 4)
   let joined = ddls.join("\n")
   assert_true(joined.contains("lens_spans"))

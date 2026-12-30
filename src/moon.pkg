@@ -1,12 +1,18 @@
 import {
+  "moonbitstack/moonlens/attr",
+  "moonbitstack/moonlens/explain",
   "moonbitstack/moonlens/ingest",
+  "moonbitstack/moonlens/mech",
+  "moonbitstack/moonlens/sae",
   "moonbitstack/moonlens/store",
   "moonbitstack/moonlens/ui",
 }
 
 import {
+  "moonbitstack/moondb",
   "moonbitstack/mooneval",
-  "moonbitstack/moonorm/query" @orm_query,
+  "moonbitstack/moonml/gbdt",
   "moonbitstack/moontel/otlp",
   "moonbitstack/moontel/trace",
+  "moonbitstack/moonvec",
 } for "test"

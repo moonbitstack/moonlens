@@ -1,0 +1,69 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonlens/explain"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn dpp_diversity(Array[Array[Double]], sigma? : Double) -> Double
+
+pub fn fit_concept_vector(Array[Array[Double]], Array[Array[Double]], String, Int32) -> ConceptVector raise Refused
+
+pub fn generate_dice(ArrayView[Double], ArrayView[Double], Double, DiceConfig) -> DiceResult raise Refused
+
+pub fn knn_shapley(Array[Array[Double]], ArrayView[Int32], Array[Array[Double]], ArrayView[Int32], k? : Int32) -> Array[Double] raise Refused
+
+pub fn tcav_score(ConceptVector, Array[Array[Double]]) -> Double raise Refused
+
+pub fn tcav_significance(String, ArrayView[Double], ArrayView[Double], alpha? : Double) -> TcavReport raise Refused
+
+pub fn tracin_influence(Array[Array[Double]], Array[Array[Array[Double]]], ArrayView[Double]) -> Array[Double] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  ShapeMismatch(String)
+  InvalidParam(String)
+  SolverErr(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ConceptVector {
+  name : String
+  layer : Int32
+  normal : Array[Double]
+  bias : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiceConfig {
+  k : Int32
+  immutable_mask : Array[Bool]
+  lower : Array[Double]
+  upper : Array[Double]
+  target_val : Double
+  margin : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DiceResult {
+  samples : Array[Array[Double]]
+  predictions : Array[Double]
+  dpp_diversity : Double
+  valid_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TcavReport {
+  concept_name : String
+  score : Double
+  p_value : Double
+  significant : Bool
+}
+
+// Type aliases
+
+// Traits

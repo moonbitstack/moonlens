@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/math",
+  "moonbitstack/moonopt",
+  "moonbitstack/moonopt/spec" @opt_spec,
+  "moonbitstack/moonstat",
+  "moonbitstack/moonstat/spec" @stat_spec,
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/linalg",
+}

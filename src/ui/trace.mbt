@@ -1,37 +1,11 @@
 ///|
+/// Active dashboard tab in the MoonLens self-rendered UI workbench.
 #derive(Eq)
 pub(all) enum LensTab {
   Traces
   Evals
   Experiments
-}
-
-///|
-/// Render a training metric curve across one or more runs as SVG via moonplot.
-pub fn render_loss_curve_svg(
-  store : &@store.LensStore,
-  run_ids : ArrayView[String],
-  metric : String,
-  width~ : Double = 720.0,
-  height~ : Double = 360.0,
-) -> String raise @store.Refused {
-  let mut p = @moonplot.plot()
-    .title("Experiment Curve: \{metric}")
-    .x_label("step")
-    .y_label(metric)
-  for rid in run_ids {
-    let pts = store.get_run_metrics(rid, metric)
-    let xs : Array[Double] = []
-    let ys : Array[Double] = []
-    for pt in pts {
-      xs.push(pt.step.to_double())
-      ys.push(pt.value)
-    }
-    if xs.length() > 0 {
-      p = p.geom_line(xs, ys, name=rid)
-    }
-  }
-  @moonplot.svg(p, width~, height~)
+  Mech
 }
 
 ///|
@@ -54,26 +28,7 @@ pub fn render_span_waterfall_svg(
 }
 
 ///|
-/// Render mooneval regression comparison across runs as SVG via moonplot.
-pub fn render_eval_regression_svg(
-  rows : ArrayView[@store.EvalComparisonRow],
-  width~ : Double = 720.0,
-  height~ : Double = 360.0,
-) -> String {
-  let labels : Array[String] = []
-  let scores : Array[Double] = []
-  for r in rows {
-    labels.push("\{r.run_id}:\{r.metric}")
-    scores.push(r.mean)
-  }
-  let p = @moonplot.plot()
-    .title("Eval Regression Comparison")
-    .geom_bar(labels, scores, name="mean")
-  @moonplot.svg(p, width~, height~)
-}
-
-///|
-/// Build an interactive moonegui dashboard app for Traces / Evals / Experiments.
+/// Build an interactive moonegui dashboard app for Traces / Evals / Experiments / Mech.
 pub fn build_dashboard_app(
   store : &@store.LensStore,
   tab~ : LensTab = Traces,
@@ -130,6 +85,11 @@ pub fn build_dashboard_app(
           for pt in pts {
             let _ = @egui_widget.label(ui, "step=\{pt.step}: \{pt.value}")
           }
+        }
+        Mech => {
+          let _ = @egui_widget.badge(
+            ui, "Mech Glass-Box: attribution, patching & SAE ready",
+          )
         }
       }
     },
