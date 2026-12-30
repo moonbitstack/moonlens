@@ -150,7 +150,7 @@ pub impl LensStore for DbLensStore with fn put_run(self, run) {
   let sql = "INSERT INTO lens_runs (run_id, kind, model_name, params_json) VALUES (" +
     placeholders(self.dialect, 4) +
     ")"
-  let params_json = @json.ToJson::to_json(run.params).stringify()
+  let params_json = @moonjson.dumps(@json.ToJson::to_json(run.params))
   let _ = self.driver.execute(sql, [
     @moondb.Value::Text(run.run_id),
     @moondb.Value::Text(run.kind),
@@ -281,7 +281,7 @@ pub async fn AsyncDbLensStore::put_run(
   let sql = "INSERT INTO lens_runs (run_id, kind, model_name, params_json) VALUES (" +
     placeholders(self.dialect, 4) +
     ")"
-  let params_json = @json.ToJson::to_json(run.params).stringify()
+  let params_json = @moonjson.dumps(@json.ToJson::to_json(run.params))
   let _ = self.driver.execute(sql, [
     @moondb.Value::Text(run.run_id),
     @moondb.Value::Text(run.kind),

@@ -3,6 +3,7 @@ import {
   "moonbitlang/core/json",
   "moonbitstack/moondata",
   "moonbitstack/moondata/col",
+  "moonbitstack/moonjson",
   "moonbitstack/moonml/cluster",
   "moonbitstack/moonml/spec" @ml_spec,
   "moonbitstack/moonstat",

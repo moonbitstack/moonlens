@@ -106,7 +106,7 @@ pub fn AnnotQueue::export_jsonl(self : AnnotQueue) -> String {
           "note": Json::string(item.note),
         },
       }
-      lines.push(obj.stringify())
+      lines.push(@moonjson.dumps(obj))
     }
   }
   lines.join("\n")

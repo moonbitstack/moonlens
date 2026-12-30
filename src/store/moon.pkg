@@ -2,5 +2,6 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moondb",
+  "moonbitstack/moonjson",
   "moonbitstack/moonorm/schema" @orm_schema,
 }
